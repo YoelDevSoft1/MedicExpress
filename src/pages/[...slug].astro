@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ConversionPanel from '../components/ConversionPanel.astro';
 import FAQSection from '../components/FAQSection.astro';
 import LocalCoverageHub from '../components/LocalCoverageHub.astro';
+import GoogleReviewsMarquee from '../components/GoogleReviewsMarquee.astro';
 import NursingPrices from '../components/NursingPrices.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ServicePhoto from '../components/ServicePhoto.astro';
@@ -145,15 +146,15 @@ const faqSchema = {
         <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold text-slate-700">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
             <Icon name="shield-check" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
-            Personal de salud calificado
+            Profesionales con ReTHUS vigente
           </span>
           <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
-            <Icon name="clock" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
-            Atención hoy mismo en Bogotá
+            <Icon name="certificate" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            Enfermería certificada y calificada
           </span>
           <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
             <Icon name="circle-check" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
-            Insumos estériles incluidos
+            Sin pagos anticipados · Bre-B / Bold
           </span>
         </div>
       </div>
@@ -171,6 +172,8 @@ const faqSchema = {
       </aside>
     </div>
   </section>
+
+  {!review && <GoogleReviewsMarquee compact />}
 
   {isNursingPage && <NursingPrices />}
 

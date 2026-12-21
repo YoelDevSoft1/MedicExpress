@@ -57,9 +57,9 @@ test('the local coverage schemas name Bogotá and approved fixed prices are not 
   }
   for (const [route, price] of [
     ['servicios-medicos/lavado-de-oido', '140.000'],
-    ['servicios-de-enfermeria/inyectologia-a-domicilio', '95.000'],
-    ['servicios-de-enfermeria/toma-de-signos-vitales', '100.000'],
-    ['servicios-medicos/teleconsulta-medica', '90.000'],
+    ['servicios-de-enfermeria/inyectologia-a-domicilio', '110.000'],
+    ['servicios-de-enfermeria/toma-de-signos-vitales', '115.000'],
+    ['servicios-medicos/teleconsulta-medica', '50.000'],
   ]) {
     const html = read(`dist/${route}/index.html`);
     assert.ok(html.includes(`$${price} COP`));

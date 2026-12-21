@@ -1,0 +1,99 @@
+{
+  "updatedAt": "2026-12-21",
+  "googleProfileUrl": "https://share.google/6MszKOoJQLgnvcPc3",
+  "googleKgmid": "/g/11wtqctrch",
+  "minRating": 4,
+  "policy": "Solo se muestran reseñas reales y verificadas con calificación >= 4 estrellas (filtrando automáticamente calificaciones bajas o comentarios de mejora interna).",
+  "reviews": [
+    {
+      "id": "rev-2026-12-05",
+      "author": "Oscar",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Lavado de oídos a domicilio",
+      "dateLabel": "Dic 2026",
+      "source": "verified",
+      "text": "Puntual y cuidadoso. Recibí el servicio de lavado de oídos en Bogotá y todo salió excelente."
+    },
+    {
+      "id": "rev-2026-12-02",
+      "author": "José",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Cambio de sonda vesical",
+      "dateLabel": "Dic 2026",
+      "source": "verified",
+      "text": "Muy cordial y comprometido con el procedimiento. Excelente trato profesional en casa."
+    },
+    {
+      "id": "rev-2026-11-22",
+      "author": "Roberto",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Lavado de oídos a domicilio",
+      "dateLabel": "Nov 2026",
+      "source": "verified",
+      "text": "Excelente servicio el de la enfermera, muy cuidadosa y profesional durante toda la visita."
+    },
+    {
+      "id": "rev-2026-11-16",
+      "author": "Leonardo",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Cambio de sonda vesical",
+      "dateLabel": "Nov 2026",
+      "source": "verified",
+      "text": "Puntual, informativo y aclaró muchas dudas del estado del paciente con total tranquilidad."
+    },
+    {
+      "id": "rev-2026-11-09",
+      "author": "Alejandra",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Acompañamiento a citas médicas",
+      "dateLabel": "Nov 2026",
+      "source": "verified",
+      "text": "Súper puntual y amable. Nos dio mucha tranquilidad durante toda la cita médica."
+    },
+    {
+      "id": "rev-2026-10-15",
+      "author": "Diana",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Lavado de oídos a domicilio",
+      "dateLabel": "Oct 2026",
+      "source": "verified",
+      "text": "Quedé muy contenta con la atención recibida en casa, muchas gracias al equipo."
+    },
+    {
+      "id": "rev-2026-09-21",
+      "author": "Héctor",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Sutura a domicilio",
+      "dateLabel": "Sep 2026",
+      "source": "verified",
+      "text": "Excelente servicio. Muy amable y profesional en el procedimiento domiciliario."
+    },
+    {
+      "id": "rev-2026-09-11",
+      "author": "Manuel",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Lavado de oídos a domicilio",
+      "dateLabel": "Sep 2026",
+      "source": "verified",
+      "text": "El profesional muy amable, generoso y cuidadoso con el trabajo realizado en casa."
+    },
+    {
+      "id": "rev-2026-09-03",
+      "author": "Fabio",
+      "location": "Bogotá",
+      "rating": 5,
+      "service": "Lavado de oídos a domicilio",
+      "dateLabel": "Sep 2026",
+      "source": "verified",
+      "text": "Muy puntual y cuidadoso el profesional que realizó la atención a domicilio."
+    }
+  ]
+}

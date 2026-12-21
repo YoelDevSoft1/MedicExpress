@@ -7,6 +7,7 @@ import FAQSection from '../components/FAQSection.astro';
 import LocalCoverageHub from '../components/LocalCoverageHub.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import TrustStrip from '../components/TrustStrip.astro';
+import GoogleReviewsMarquee from '../components/GoogleReviewsMarquee.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { categories, categoryPaths, getServicesByCategory, siteConfig, absoluteUrl } from '../data/services';
 
@@ -59,8 +60,8 @@ const faqs = [
         Servicios médicos a domicilio en Bogotá
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-        Solicita consulta médica, apoyo de auxiliares de enfermería o un procedimiento en casa.
-        Cuéntanos qué necesitas y en qué localidad estás para confirmar precio y disponibilidad con SMD Vital.
+        Solicita consulta médica, apoyo de un <strong>equipo de enfermería certificado y calificado</strong> o un procedimiento en casa con <strong>profesionales registrados en ReTHUS</strong>.
+        Cuéntanos por texto o nota de voz qué necesitas y en qué localidad estás para confirmar precio y disponibilidad con SMD Vital.
       </p>
       <p class="coordination-note">
         {siteConfig.referralMessage}
@@ -79,7 +80,7 @@ const faqs = [
         </a>
       </div>
       <div class="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
-        {['Personal de salud calificado', 'Atención hoy mismo en Bogotá', 'Insumos estériles incluidos'].map((item) => (
+        {['Profesionales con ReTHUS vigente', 'Enfermería certificada y calificada', 'Sin pagos anticipados · Bre-B / Bold'].map((item) => (
           <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
             <Icon name="circle-check" class="shrink-0 text-indigo-700" size={20} stroke-width={1.75} aria-hidden="true" />
             <span>{item}</span>
@@ -108,6 +109,9 @@ const faqs = [
   </section>
 
   <TrustStrip />
+  <div class="mt-10">
+    <GoogleReviewsMarquee compact />
+  </div>
 
   <section id="colombia" class="section bg-white">
     <div class="container grid gap-10 lg:grid-cols-[0.78fr_1fr] lg:items-start">
