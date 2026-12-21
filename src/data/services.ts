@@ -10,8 +10,10 @@ export const siteConfig = {
   logoPath: '/img/logo/logo-square.svg',
   referralMessage: 'La atención será coordinada por SMD Vital Bogotá.',
   defaultDescription:
-    'Enfermería y médicos a domicilio en Bogotá hoy mismo: inyectología $95.000 COP, lavado de oídos $140.000 COP, consulta médica $170.000 COP y teleconsulta $90.000 COP.'
+    'Guía de servicios médicos y enfermería a domicilio en Bogotá coordinados por SMD Vital: teleconsulta $50.000, inyectología $110.000, lavado de oídos $140.000 y sueros.'
 };
+
+export type WhatsAppCta = 'floating' | 'header' | 'footer' | 'hero' | 'content' | 'navigation';
 
 export type ServiceCategory = 'Cobertura nacional' | 'Servicios médicos' | 'Enfermería' | 'Laboratorio clínico';
 
@@ -64,13 +66,13 @@ export const services: Service[] = [
     title: 'Servicios médicos en casa Colombia',
     shortTitle: 'MedicExpress Colombia',
     h1: 'Servicios médicos en casa y orientación de salud para Colombia',
-    metaTitle: 'Enfermería y Médicos a Domicilio desde $95.000 COP | Atención Hoy Mismo en Bogotá | MedicExpress',
+    metaTitle: 'Salud a Domicilio en Colombia y Bogotá: Guía | MedicExpress',
     metaDescription:
-      'Enfermería y médicos a domicilio desde $95.000 COP y teleconsulta por $90.000 COP. Atención hoy mismo en Bogotá coordinada por SMD Vital. Agenda por WhatsApp.',
+      'Guía de atención domiciliaria en Bogotá (desde $110.000) y teleconsulta ($50.000) coordinada por SMD Vital. Sin pagos anticipados en domicilios.',
     summary:
-      'MedicExpress funciona como puerta de entrada nacional para pacientes y familias que buscan servicios médicos en casa, enfermería a domicilio, teleconsulta ($90.000 COP) u orientación clínica inicial. En Bogotá, la atención presencial se coordina hoy mismo con SMD Vital Bogotá.',
-    intent: 'Usuarios en Colombia y Bogotá que buscan atención médica domiciliaria, enfermería en casa o teleconsulta con tarifas transparentes en COP.',
-    price: 'Desde $90.000 COP (Teleconsulta) / Domicilio en Bogotá desde $95.000 COP',
+      'MedicExpress funciona como puerta de entrada para pacientes y familias que buscan servicios médicos en casa, enfermería a domicilio, teleconsulta ($50.000 general / $160.000 especialista) u orientación clínica inicial. En Bogotá, la atención presencial se coordina con SMD Vital Bogotá sin pagos anticipados.',
+    intent: 'Usuarios en Colombia y Bogotá que consultan requisitos y tarifas vigentes en COP de atención médica domiciliaria, enfermería o teleconsulta.',
+    price: 'Teleconsulta $50.000 COP · Domicilio Bogotá desde $110.000 COP',
     highlights: ['Atención hoy mismo en Bogotá con SMD Vital', 'Precios transparentes desde $90.000 COP', 'Personal de salud calificado'],
     suitableFor: [
       'Pacientes en Bogotá que requieren enfermería o médico a domicilio hoy mismo',
@@ -98,7 +100,7 @@ export const services: Service[] = [
       {
         question: '¿Cuánto cuestan los servicios médicos y de enfermería a domicilio en Bogotá?',
         answer:
-          'Nuestras tarifas oficiales en Bogotá son: Inyectología $95.000 COP, Retiro de sonda vesical $110.000 COP, Acompañamiento a citas (4h) $110.000 COP, Retiro de puntos $120.000 COP, Lavado de oídos $140.000 COP, Turnos de enfermería desde $140.000 COP (8h), Sueroterapia, Curación de heridas y Sutura desde $150.000 COP, Cambio de sonda vesical $170.000 COP, Consulta médica domiciliaria $170.000 COP y Teleconsulta $90.000 COP.'
+          'Tarifas oficiales CPP en Bogotá (sin pagos anticipados en domicilios; pago al finalizar por Llave Bre-B @YOC738 sin recargo o enlace Bold tarjeta/PSE): Teleconsulta general $50.000, Inyectología $110.000 (con ampolla básica $135.000), Signos vitales $115.000, Retiro de puntos $125.000, Retiro de sonda $130.000, Lavado de oídos $140.000, Terapia respiratoria $140.000, Consulta domiciliaria $140.000, Curación/Sutura desde $150.000, Sueroterapia $165.000 / $220.000 / $270.000, Cambio sonda Foley $150.000 (tu kit) / $180.000 (látex) / $230.000 (silicona), Acompañamiento citas (4h) $110.000 y Turnos 6h $130.000, 8h $145.000/$165.000, 12h $175.000/$200.000, 24h $350.000 (paquete 7+ días $330.000/día).'
       },
       {
         question: '¿MedicExpress atiende presencialmente en toda Colombia?',
@@ -125,14 +127,14 @@ export const services: Service[] = [
     title: 'Teleconsulta médica Colombia',
     shortTitle: 'Teleconsulta Colombia',
     h1: 'Teleconsulta médica en Colombia para orientación inicial',
-    metaTitle: 'Teleconsulta Médica Colombia $90.000 COP | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Teleconsulta Médica Colombia — $50.000 COP | MedicExpress',
     metaDescription:
-      'Teleconsulta de medicina general en Colombia y Bogotá por $90.000 COP (no emite incapacidades médicas). Atención hoy mismo por videollamada con SMD Vital.',
+      'Teleconsulta de medicina general en Colombia por $50.000 COP y con especialista por $160.000 COP (no emite incapacidades médicas). Videollamada con SMD Vital.',
     summary:
-      'Consulta médica virtual de medicina general por $90.000 COP para pacientes en Bogotá y Colombia que necesitan orientación clínica profesional, revisión de síntomas no urgentes o lectura de exámenes sin salir de casa. Nota: la teleconsulta no emite incapacidades médicas.',
-    intent: 'Personas en Colombia que buscan teleconsulta de medicina general por $90.000 COP, médico online u orientación clínica rápida.',
-    price: '$90.000 COP',
-    highlights: ['Tarifa oficial $90.000 COP', 'Sin desplazamiento desde casa', 'No emite incapacidades médicas'],
+      'Consulta médica virtual de medicina general por $50.000 COP (y con especialista por $160.000 COP) para pacientes en Bogotá y Colombia que necesitan orientación clínica profesional sin salir de casa. Nota: la teleconsulta no emite incapacidades médicas.',
+    intent: 'Personas en Colombia que buscan teleconsulta de medicina general ($50.000 COP) o con especialista ($160.000 COP).',
+    price: '$50.000 (General) · $160.000 (Especialista)',
+    highlights: ['Medicina general $50.000 · Especialista $160.000', 'Sin desplazamiento desde casa', 'No emite incapacidades médicas'],
     suitableFor: [
       'Síntomas leves o moderados sin signos de alarma',
       'Orientación sobre resultados de exámenes o control de condiciones crónicas estables',
@@ -492,14 +494,14 @@ export const services: Service[] = [
     title: 'Teleconsulta médica',
     shortTitle: 'Teleconsulta',
     h1: 'Teleconsulta médica para orientación sin desplazarte',
-    metaTitle: 'Teleconsulta de Medicina General $90.000 COP | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Teleconsulta Medicina General — $50.000 | MedicExpress',
     metaDescription:
-      'Teleconsulta de medicina general en Bogotá y Colombia por $90.000 COP (no emite incapacidades médicas). Atención hoy mismo con médicos de SMD Vital.',
+      'Teleconsulta de medicina general por $50.000 COP y especialista por $160.000 COP (no emite incapacidades médicas). Agenda por WhatsApp.',
     summary:
-      'Teleconsulta de medicina general por $90.000 COP para recibir orientación médica profesional hoy mismo desde casa, resolver dudas clínicas, revisar exámenes y definir tratamiento cuando no se requiere examen físico presencial. No emite incapacidades médicas.',
-    intent: 'Usuarios que buscan teleconsulta de medicina general hoy mismo por $90.000 COP sin salir de casa.',
-    price: '$90.000 COP',
-    highlights: ['Tarifa oficial $90.000 COP', 'Atención hoy mismo por videollamada', 'No emite incapacidades médicas'],
+      'Teleconsulta de medicina general por $50.000 COP y con especialista por $160.000 COP por videollamada para recibir orientación médica profesional desde casa. No emite incapacidades médicas.',
+    intent: 'Usuarios que buscan teleconsulta de medicina general ($50.000 COP) o especialista ($160.000 COP) sin salir de casa.',
+    price: '$50.000 (General) · $160.000 (Especialista)',
+    highlights: ['Medicina general $50.000 · Especialista $160.000', 'Atención por videollamada', 'No emite incapacidades médicas'],
     suitableFor: [
       'Síntomas leves o consultas de orientación médica general sin signos de alarma',
       'Lectura e interpretación clínica de resultados de laboratorio o imágenes diagnósticas',
@@ -558,13 +560,13 @@ export const services: Service[] = [
     title: 'Terapias respiratorias',
     shortTitle: 'Terapia respiratoria',
     h1: 'Terapias respiratorias a domicilio con coordinación profesional',
-    metaTitle: 'Terapia Respiratoria y Nebulizaciones a Domicilio Bogotá | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Terapia Respiratoria a Domicilio Bogotá ($140k) | MedicExpress',
     metaDescription:
-      'Terapia respiratoria y nebulizaciones a domicilio en Bogotá desde $115.000 COP según valoración clínica. Atención hoy mismo con SMD Vital. Agenda por WhatsApp.',
+      'Terapia respiratoria y nebulizaciones a domicilio en Bogotá por $140.000 COP todo incluido. Sin pagos anticipados. Agenda por WhatsApp.',
     summary:
-      'Servicio de terapia respiratoria, micronebulizaciones e higiene bronquial a domicilio en Bogotá, coordinado según valoración clínica del paciente para apoyar cuadros respiratorios no urgentes sin salir de casa.',
-    intent: 'Pacientes en Bogotá que buscan terapia respiratoria o nebulizaciones a domicilio hoy mismo con validación clínica previa.',
-    price: '$115.000 COP (según valoración clínica)',
+      'Servicio de terapia respiratoria, micronebulizaciones e higiene bronquial a domicilio en Bogotá por $140.000 COP todo incluido, coordinado por SMD Vital Bogotá sin pagos anticipados.',
+    intent: 'Pacientes en Bogotá que buscan terapia respiratoria o nebulizaciones a domicilio ($140.000 COP todo incluido).',
+    price: '$140.000 COP',
     highlights: ['Terapia respiratoria y nebulizaciones en casa', 'Cotización y alcance según valoración clínica', 'Atención hoy mismo en Bogotá con SMD Vital'],
     suitableFor: [
       'Pacientes con bronquitis, EPOC estable, asma leve a moderada o hipersecreción bronquial con indicación de terapia',
@@ -681,14 +683,14 @@ export const services: Service[] = [
     title: 'Suero multivitamínico',
     shortTitle: 'Sueroterapia',
     h1: 'Suero multivitamínico a domicilio con valoración responsable',
-    metaTitle: 'Suero de Hidratación y Sueroterapia a Domicilio Bogotá desde $150.000 COP | Hoy Mismo | MedicExpress',
+    metaTitle: 'Sueroterapia a Domicilio Bogotá: Paquetes y Requisitos | MedicExpress',
     metaDescription:
-      'Suero de hidratación y sueroterapia a domicilio en Bogotá desde $150.000 COP (incluye canalización, catéter, venoclisis y SSN o Lactato). Atención hoy mismo.',
+      'Compara los 3 paquetes todo incluido de sueroterapia en Bogotá: Hidratación $165.000, Formulada $220.000 y Avanzada $270.000. Posible sin orden con Acta móvil.',
     summary:
-      'Suero de hidratación y sueroterapia intravenosa a domicilio en Bogotá desde $150.000 COP. Incluye canalización venosa periférica, catéter, equipo de venoclisis y solución salina normal o Lactato de Ringer; la sueroterapia multivitamínica o formulada se administra según valoración clínica previa con SMD Vital Bogotá.',
-    intent: 'Usuarios en Bogotá que buscan suero de hidratación o sueroterapia a domicilio hoy mismo desde $150.000 COP con insumos estériles incluidos.',
-    price: 'Desde $150.000 COP (Hidratación IV $150.000 COP / Sueroterapia según valoración clínica)',
-    highlights: ['Desde $150.000 COP todo incluido en canalización', 'Incluye catéter, venoclisis y solución salina o Lactato', 'Atención hoy mismo en Bogotá con SMD Vital'],
+      'Guía de los 3 paquetes todo incluido de sueroterapia a domicilio en Bogotá coordinados por SMD Vital: Hidratación & Recuperación ($165.000), Formulada Defensas & Energía ($220.000) y Avanzada Premium ($270.000). Posible sin orden médica mediante firma móvil de Acta de Consentimiento Informado (sin signos de alarma ni alergias).',
+    intent: 'Usuarios en Bogotá que comparan paquetes, requisitos y precios de sueroterapia a domicilio ($165.000 / $220.000 / $270.000 COP) sin pagos anticipados.',
+    price: '$165.000 (Hidratación) · $220.000 (Formulada) · $270.000 (Avanzada)',
+    highlights: ['3 paquetes todo incluido ($165k · $220k · $270k)', 'Sin orden médica con firma móvil de Acta', 'Sin pagos anticipados (Bre-B @YOC738 o Bold)'],
     suitableFor: [
       'Deshidratación leve a moderada por cuadro gastrointestinal, fiebre, agotamiento físico o baja ingesta oral',
       'Pacientes con fórmula médica para hidratación parenteral o sueroterapia multivitamínica en casa',
@@ -715,12 +717,12 @@ export const services: Service[] = [
       {
         question: '¿Cuánto cuesta el suero de hidratación y la sueroterapia a domicilio en Bogotá?',
         answer:
-          'El suero de hidratación a domicilio en Bogotá cuesta desde $150.000 COP e incluye canalización, catéter, equipo de venoclisis y solución salina o Lactato de Ringer. La sueroterapia formulada o con medicamentos/oligoelementos específicos se cotiza según valoración clínica.'
+          'Manejamos 3 paquetes todo incluido en Bogotá: Suero de Hidratación & Recuperación ($165.000), Sueroterapia Formulada Defensas & Energía ($220.000) y Sueroterapia Avanzada Premium Revitalización / Alivio ($270.000). Sin pagos anticipados: pagas al finalizar por Llave Bre-B (@YOC738) o enlace Bold.'
       },
       {
-        question: '¿Qué incluye exactamente el servicio de suero a domicilio desde $150.000 COP?',
+        question: '¿Puedo agendar sueroterapia a domicilio sin orden médica?',
         answer:
-          'Incluye la visita del profesional de enfermería en Bogotá, valoración de signos vitales, insumos estériles de canalización (catéter, venoclisis, antisépticos), solución cristaloide (Solución Salina o Lactato de Ringer), supervisión de la infusión y retiro del catéter.'
+          'Sí, siempre que no existan signos de alarma ni alergias. Se habilita mediante la firma móvil de un Acta de Consentimiento Informado antes del procedimiento.'
       },
       {
         question: '¿Cualquier persona puede recibir suero intravenoso en casa?',
@@ -747,14 +749,14 @@ export const services: Service[] = [
     title: 'Cura de heridas simples y complejas',
     shortTitle: 'Cura de heridas',
     h1: 'Cura de heridas a domicilio con atención cuidadosa',
-    metaTitle: 'Curación de Heridas a Domicilio Bogotá desde $150.000 COP | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Curación de Heridas en Casa Bogotá: Requisitos | MedicExpress',
     metaDescription:
-      'Curación de heridas complejas, postquirúrgicas, úlceras y pie diabético a domicilio en Bogotá desde $150.000 COP (valoración previa con foto clínica).',
+      'Guía y requisitos para curación de heridas a domicilio en Bogotá desde $150.000 (valoración por foto). Instrumental esterilizado e insumos descartables incluidos.',
     summary:
-      'Curación de heridas a domicilio en Bogotá desde $150.000 COP (heridas complejas, postquirúrgicas, úlceras por presión, úlceras vasculares y pie diabético). Realizamos valoración previa con foto clínica por WhatsApp para definir técnica aséptica, apósitos e insumos necesarios.',
-    intent: 'Pacientes y familias que buscan curación de heridas postquirúrgicas, complejas, úlceras o pie diabético a domicilio en Bogotá desde $150.000 COP.',
-    price: 'Desde $150.000 COP (valoración previa con foto clínica)',
-    highlights: ['Desde $150.000 COP en Bogotá', 'Valoración previa con foto clínica', 'Heridas postquirúrgicas, úlceras y pie diabético'],
+      'Guía de preparación y valoración por foto para curación básica y especializada de heridas a domicilio en Bogotá desde $150.000 COP. Incluye instrumental clínico esterilizado e insumos descartables (kit quirúrgico desechable sellado con costo adicional). Atención coordinada por SMD Vital Bogotá sin pagos anticipados.',
+    intent: 'Pacientes y familias que consultan requisitos, foto previa e insumos para curación de heridas a domicilio en Bogotá desde $150.000 COP.',
+    price: 'Desde $150.000 COP (valoración previa con foto)',
+    highlights: ['Desde $150.000 COP (valoración con foto)', 'Instrumental esterilizado e insumos descartables incluidos', 'Sin pagos anticipados (Bre-B @YOC738 o Bold)'],
     suitableFor: [
       'Heridas postquirúrgicas (cesáreas, cirugías abdominales, ortopédicas o plásticas) que requieren curación estéril',
       'Úlceras por presión (escaras), úlceras venosas/arteriales y lesiones de pie diabético aptas para manejo ambulatorio',
@@ -796,7 +798,7 @@ export const services: Service[] = [
       {
         question: '¿Si la herida también tiene puntos para retirar, cuánto cuesta?',
         answer:
-          'El servicio de retiro de puntos a domicilio en Bogotá cuesta $120.000 COP. Si requieres sutura de una herida aguda apta para domicilio, la tarifa es desde $150.000 COP con anestesia local y valoración previa por foto clínica.'
+          'El retiro de puntos a domicilio en Bogotá cuesta $125.000 COP e incluye instrumental clínico esterilizado e insumos descartables (kit quirúrgico desechable sellado con costo adicional). La sutura a domicilio inicia en $150.000 COP previa valoración médica con foto.'
       }
     ],
     related: [
@@ -813,14 +815,14 @@ export const services: Service[] = [
     title: 'Sutura y retiro de puntos',
     shortTitle: 'Sutura y puntos',
     h1: 'Sutura y retiro de puntos a domicilio con revisión previa',
-    metaTitle: 'Sutura desde $150.000 y Retiro de Puntos $120.000 COP Bogotá | Hoy Mismo | MedicExpress',
+    metaTitle: 'Retiro de Puntos ($125k) y Sutura en Casa: Guía | MedicExpress',
     metaDescription:
-      'Retiro de puntos a domicilio en Bogotá por $120.000 COP y sutura de heridas desde $150.000 COP con anestesia local (valoración previa por foto clínica).',
+      'Cuándo retirar puntos en casa ($125.000) o valorar sutura ($150.000) en Bogotá. Incluye instrumental esterilizado e insumos descartables. Sin pagos anticipados.',
     summary:
-      'Atención a domicilio en Bogotá para sutura de heridas desde $150.000 COP (con anestesia local y valoración previa por foto clínica) y retiro de puntos quirúrgicos por $120.000 COP. Procedimientos realizados con instrumental estéril y protocolo aséptico por SMD Vital Bogotá.',
-    intent: 'Pacientes en Bogotá que necesitan sutura de herida en casa (desde $150.000 COP) o retiro de puntos a domicilio ($120.000 COP) hoy mismo.',
-    price: 'Retiro de puntos $120.000 COP / Sutura desde $150.000 COP',
-    highlights: ['Retiro de puntos $120.000 COP en Bogotá', 'Sutura con anestesia local desde $150.000 COP', 'Valoración previa por foto clínica'],
+      'Guía práctica sobre cuándo retirar puntos de sutura ($125.000 COP) o solicitar valoración médica con foto para sutura a domicilio ($150.000 COP) en Bogotá. Incluye instrumental clínico esterilizado e insumos descartables (kit quirúrgico desechable sellado tiene costo adicional).',
+    intent: 'Pacientes en Bogotá que validan requisitos y precios de retiro de puntos ($125.000) o sutura ($150.000) a domicilio.',
+    price: 'Retiro de puntos $125.000 COP · Sutura $150.000 COP',
+    highlights: ['Retiro de puntos: $125.000 COP', 'Sutura (previa valoración con foto): $150.000 COP', 'Instrumental esterilizado e insumos descartables incluidos'],
     suitableFor: [
       'Retiro de puntos de sutura ($120.000 COP) tras cirugías o cierres cutáneos ya cicatrizados',
       'Sutura de heridas limpias y superficiales (desde $150.000 COP) dentro de la ventana clínica segura, previa foto clínica',
@@ -846,7 +848,7 @@ export const services: Service[] = [
       {
         question: '¿Cuánto cuesta el retiro de puntos y la sutura de heridas a domicilio en Bogotá?',
         answer:
-          'El retiro de puntos a domicilio en Bogotá tiene una tarifa oficial de $120.000 COP. La sutura de heridas a domicilio cuesta desde $150.000 COP (incluye anestesia local e insumos estériles) y requiere valoración previa mediante foto clínica por WhatsApp.'
+          'El retiro de puntos a domicilio cuesta $125.000 COP y la sutura a domicilio inicia en $150.000 COP (previa valoración médica con foto). Incluyen instrumental clínico esterilizado e insumos descartables (kit quirúrgico desechable sellado con costo adicional). Sin pagos anticipados: Bre-B (@YOC738) o Bold.'
       },
       {
         question: '¿Todas las heridas se pueden suturar a domicilio?',
@@ -878,14 +880,14 @@ export const services: Service[] = [
     title: 'Retiro y colocación de sonda vesical',
     shortTitle: 'Sonda vesical',
     h1: 'Retiro y colocación de sonda vesical a domicilio',
-    metaTitle: 'Cambio de Sonda Vesical $170.000 y Retiro $110.000 COP Bogotá | Hoy Mismo | MedicExpress',
+    metaTitle: 'Cambio y Retiro de Sonda Vesical Bogotá: Guía | MedicExpress',
     metaDescription:
-      'Cambio y colocación de sonda vesical (Foley / Nelaton) a domicilio en Bogotá por $170.000 COP y retiro de sonda por $110.000 COP. Atención hoy mismo.',
+      'Requisitos y tarifas de sonda Foley en casa en Bogotá: $180k kit látex, $150k tu kit, $230k silicona y retiro $130.000. Sin pagos anticipados.',
     summary:
-      'Procedimiento especializado a domicilio en Bogotá para cambio y colocación de sonda vesical (Foley o Nelaton) por $170.000 COP y retiro de sonda vesical por $110.000 COP. Atención realizada con técnica estrictamente estéril hoy mismo por SMD Vital Bogotá.',
-    intent: 'Pacientes y familias en Bogotá que buscan cambio o colocación de sonda vesical ($170.000 COP) o retiro de sonda vesical ($110.000 COP) a domicilio.',
-    price: 'Cambio y colocación $170.000 COP / Retiro $110.000 COP',
-    highlights: ['Cambio y colocación (Foley/Nelaton) $170.000 COP', 'Retiro de sonda vesical $110.000 COP', 'Técnica estéril y atención hoy mismo en Bogotá'],
+      'Guía de preparación y tarifas vigentes en Bogotá para cambio de sonda vesical Foley ($180.000 con kit látex · $150.000 si tienes tu kit · $230.000 en 100% silicona) y retiro de sonda vesical ($130.000 COP), coordinados por SMD Vital Bogotá sin pagos anticipados.',
+    intent: 'Pacientes y cuidadores en Bogotá que validan calibre, tipo de kit y tarifas de cambio ($150k/$180k/$230k) o retiro ($130k) de sonda vesical.',
+    price: 'Cambio $150k (tu kit) · $180k (látex) · $230k (silicona) | Retiro $130k',
+    highlights: ['Cambio Foley: $180k látex · $150k tu kit · $230k silicona', 'Retiro de sonda vesical: $130.000 COP', 'Sin pagos anticipados (Bre-B @YOC738 o Bold)'],
     suitableFor: [
       'Cambio periódico programado o colocación de sonda vesical permanente (Foley) o intermitente (Nelaton) por $170.000 COP',
       'Retiro seguro de sonda vesical ($110.000 COP) bajo indicación médica con vigilancia de micción espontánea',
@@ -911,7 +913,7 @@ export const services: Service[] = [
       {
         question: '¿Cuánto cuesta el cambio, colocación o retiro de sonda vesical a domicilio en Bogotá?',
         answer:
-          'En Bogotá manejamos tarifas oficiales cerradas: el cambio o colocación de sonda vesical (Foley o Nelaton) cuesta $170.000 COP, y el retiro de sonda vesical cuesta $110.000 COP.'
+          'Tarifas vigentes en Bogotá: cambio de sonda Foley $180.000 con kit látex, $150.000 si el paciente tiene su kit o $230.000 en 100% silicona. El retiro de sonda vesical cuesta $130.000 COP. Sin pagos anticipados: pagas al finalizar por Llave Bre-B (@YOC738) o Bold.'
       },
       {
         question: '¿El servicio de cambio y colocación de sonda ($170.000 COP) cubre sonda Foley y sonda Nelaton?',
@@ -943,14 +945,14 @@ export const services: Service[] = [
     title: 'Lavado de oído',
     shortTitle: 'Lavado de oído',
     h1: 'Lavado de oído a domicilio con valoración previa',
-    metaTitle: 'Lavado de Oídos a Domicilio Bogotá $140.000 COP | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Lavado de Oídos en Casa Bogotá: Preparación y Valor | MedicExpress',
     metaDescription:
-      'Lavado de oídos a domicilio en Bogotá por $140.000 COP (tarifa única por visita: cubre uno o ambos oídos + revisión otoscópica). Atención hoy mismo.',
+      'Cómo preparar tu lavado de oídos a domicilio en Bogotá ($140.000, 1 o 2 oídos + otoscopia). En el 99% sale 100% en la 1ra visita. Sin anticipos.',
     summary:
-      'Lavado de oídos a domicilio en Bogotá por $140.000 COP. Es una tarifa única por visita que cubre uno o ambos oídos e incluye revisión otoscópica inicial y posterior, extracción segura de tapón de cerumen e insumos estériles, coordinado hoy mismo con SMD Vital Bogotá.',
-    intent: 'Personas con sensación de oído tapado por cerumen que buscan lavado de oídos a domicilio en Bogotá hoy mismo por $140.000 COP.',
-    price: '$140.000 COP',
-    highlights: ['Tarifa única $140.000 COP (uno o ambos oídos)', 'Incluye revisión otoscópica previa y final', 'Atención hoy mismo en Bogotá con SMD Vital'],
+      'Guía de preparación y aptitud clínica para lavado de oídos a domicilio en Bogotá por $140.000 COP (uno o ambos oídos + revisión otoscópica). En el 99% de los casos el cerumen queda 100% extraído en la primera visita. Coordinado con SMD Vital Bogotá sin pagos anticipados.',
+    intent: 'Personas que consultan preparación, seguridad y precio ($140.000 COP) del lavado de oídos a domicilio en Bogotá.',
+    price: '$140.000 COP (1 o ambos oídos)',
+    highlights: ['Tarifa única $140.000 COP (1 o ambos oídos)', '99% extracción total en la primera visita', 'Sin pagos anticipados (Bre-B @YOC738 o Bold)'],
     suitableFor: [
       'Sensación de oído tapado, disminución auditiva o zumbido (tinnitus) por tapón de cerumen',
       'Adultos mayores, usuarios de audífonos o pacientes que producen cerumen compacto',
@@ -1120,14 +1122,14 @@ export const services: Service[] = [
     title: 'Enfermería a nivel domiciliario y hospitalario',
     shortTitle: 'Enfermería',
     h1: 'Enfermería domiciliaria y apoyo hospitalario',
-    metaTitle: 'Auxiliar de enfermería a domicilio Bogotá | MedicExpress',
+    metaTitle: 'Turnos de Enfermería Bogotá: Planes 6h, 12h y 24h | MedicExpress',
     metaDescription:
-      'Turnos de enfermería a domicilio en Bogotá: 8h ($140.000 COP), 12h día ($160.000 COP), 12h noche ($170.000 COP) y 24h ($310.000 COP). Atención hoy mismo con SMD Vital.',
+      'Guía de tarifas CPP de enfermería en Bogotá: 6h $130k, 8h $145k/$165k, 12h $175k/$200k, 24h $350k y paquete 7+ días $330k/día. Red activa.',
     summary:
-      '¿Necesitas un turno de enfermería a domicilio o acompañamiento hospitalario en Bogotá? Coordinamos turnos de 8h ($140.000 COP), 12h día ($160.000 COP), 12h noche ($170.000 COP) y 24h ($310.000 COP con dos relevos de 12 horas), además de turnos cortos desde 4h ($110.000 COP) con SMD Vital Bogotá.',
-    intent: 'Familias que buscan turnos de enfermería a domicilio en Bogotá (8h $140.000, 12h día $160.000, 12h noche $170.000, 24h $310.000 COP).',
-    price: `8h $140.000 COP | 12h día $160.000 COP | 12h noche $170.000 COP | 24h $310.000 COP (4h desde ${new Intl.NumberFormat('es-CO').format(nursingPrices.shifts[0].priceCOP)} COP)`,
-    highlights: ['Turnos 8h ($140k), 12h día ($160k), 12h noche ($170k), 24h ($310k)', 'Atención domiciliaria y apoyo hospitalario en Bogotá', 'Personal de enfermería calificado en salud'],
+      'Red activa de enfermeras disponibles en Bogotá para turnos y planes recurrentes 6h / 12h / 24h (adulto mayor y postoperatorio): 4h $110.000, 6h $130.000, 8h día $145.000, 8h noche $165.000, 12h día $175.000, 12h noche $200.000, 24h $350.000 y paquete recurrente 24h de 7+ días en $330.000/día.',
+    intent: 'Familias que comparan jornadas y planes recurrentes de enfermería a domicilio en Bogotá (Tabla CPP vigente) sin pagos anticipados.',
+    price: `4h $110k · 6h $130k · 8h $145k/$165k · 12h $175k/$200k · 24h $350k (7+ días: $330k/día)`,
+    highlights: ['Red activa para planes 6h / 12h / 24h', 'Paquete recurrente 24h (7+ días): $330.000/día', 'Sin pagos anticipados (Bre-B @YOC738 o Bold)'],
     suitableFor: [
       'Adultos mayores con dependencia funcional, deterioro cognitivo o riesgo de caídas',
       'Pacientes en recuperación postquirúrgica o posthospitalaria que requieren cuidado por turnos',
@@ -1192,14 +1194,14 @@ export const services: Service[] = [
     title: 'Inyectología a domicilio',
     shortTitle: 'Inyectología',
     h1: 'Inyectología a domicilio con fórmula médica',
-    metaTitle: 'Inyectología a Domicilio Bogotá $95.000 COP | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Inyectología en Casa Bogotá: Requisitos y Valor | MedicExpress',
     metaDescription:
-      'Inyectología a domicilio en Bogotá por $95.000 COP (tarifa base IM/SC/IV). Podemos validar síntomas y llevar el medicamento cotizando aplicación + medicamento.',
+      'Requisitos y tarifas de inyectología a domicilio en Bogotá: $110.000 sin ampolla o $135.000 con ampolla básica. Posible sin orden con Acta móvil.',
     summary:
-      'Inyectología a domicilio en Bogotá por $95.000 COP (tarifa base para aplicación intramuscular, subcutánea o intravenosa con insumos estériles incluidos). Además, nuestro equipo clínico puede validar síntomas y proveer/llevar el medicamento cotizando aplicación + medicamento antes de la visita.',
-    intent: 'Pacientes en Bogotá que necesitan inyectología a domicilio hoy mismo ($95.000 COP tarifa base IM/SC/IV) o aplicación + medicamento.',
-    price: '$95.000 COP',
-    highlights: ['Tarifa base $95.000 COP (IM / SC / IV)', 'Opción de proveer medicamento (aplicación + medicamento)', 'Atención hoy mismo en Bogotá con SMD Vital'],
+      'Guía de requisitos y tarifas de inyectología a domicilio en Bogotá (todo incluido): $110.000 COP sin ampolla o $135.000 COP con ampolla básica. Posible sin orden médica mediante firma móvil de Acta de Consentimiento Informado (sin signos de alarma ni alergias).',
+    intent: 'Pacientes en Bogotá que validan requisitos, firma de Acta móvil sin orden y tarifas ($110.000 / $135.000 COP) de inyectología en casa.',
+    price: '$110.000 (sin ampolla) · $135.000 (con ampolla básica)',
+    highlights: ['$110.000 sin ampolla · $135.000 con ampolla básica', 'Sin orden médica con firma móvil de Acta', 'Sin pagos anticipados (Bre-B @YOC738 o Bold)'],
     suitableFor: [
       'Aplicación de medicamentos formulados por vía intramuscular (IM), subcutánea (SC) o intravenosa (IV)',
       'Pacientes con dolor agudo, infección o tratamiento programado que necesitan que llevemos el medicamento previa validación de síntomas',
@@ -1226,12 +1228,12 @@ export const services: Service[] = [
       {
         question: '¿Cuánto cuesta la inyectología a domicilio en Bogotá?',
         answer:
-          'La tarifa base de inyectología a domicilio en Bogotá es de $95.000 COP (cubre aplicación intramuscular IM, subcutánea SC o intravenosa IV e insumos estériles de punción). Si necesitas que el equipo clínico valide síntomas y lleve el medicamento, cotizamos aplicación + medicamento antes de agendar.'
+          'Tarifa todo incluido en Bogotá: $110.000 COP sin ampolla o $135.000 COP con ampolla básica. Sin pagos anticipados: pagas al finalizar por Llave Bre-B (@YOC738) o enlace Bold.'
       },
       {
-        question: '¿Ustedes pueden llevar el medicamento a domicilio si no lo tengo en casa?',
+        question: '¿Puedo agendar inyectología a domicilio sin orden médica?',
         answer:
-          'Sí. Nuestro equipo clínico puede validar tus síntomas o tu fórmula por WhatsApp y proveer/llevar el medicamento al domicilio en Bogotá, entregándote previamente la cotización total de aplicación ($95.000 COP) + valor del medicamento.'
+          'Sí, siempre que no existan signos de alarma ni alergias. Se autoriza mediante firma móvil de Acta de Consentimiento Informado antes de la aplicación.'
       },
       {
         question: '¿Qué vías de administración cubre la tarifa base de $95.000 COP?',
@@ -1258,13 +1260,13 @@ export const services: Service[] = [
     title: 'Toma de signos vitales',
     shortTitle: 'Signos vitales',
     h1: 'Toma de signos vitales a domicilio',
-    metaTitle: 'Toma de Signos Vitales a Domicilio Bogotá $100.000 COP | Atención Hoy Mismo | MedicExpress',
+    metaTitle: 'Toma de Signos Vitales en Casa Bogotá ($115k) | MedicExpress',
     metaDescription:
-      'Toma de signos vitales a domicilio en Bogotá por $100.000 COP (presión arterial, oximetría, frecuencia cardíaca y temperatura). Atención hoy mismo con SMD Vital.',
+      'Toma de signos vitales a domicilio en Bogotá por $115.000 COP (presión arterial, oximetría, pulso y temperatura). Sin pagos anticipados.',
     summary:
-      'Visita de enfermería a domicilio en Bogotá por $100.000 COP para toma, registro e interpretación preventiva de signos vitales completos: presión arterial, frecuencia cardíaca, saturación de oxígeno (oximetría), frecuencia respiratoria y temperatura.',
-    intent: 'Pacientes y familias en Bogotá que buscan control profesional de signos vitales a domicilio hoy mismo por $100.000 COP.',
-    price: '$100.000 COP',
+      'Visita de enfermería a domicilio en Bogotá por $115.000 COP para toma y registro de signos vitales completos: presión arterial, frecuencia cardíaca, saturación de oxígeno, frecuencia respiratoria y temperatura.',
+    intent: 'Pacientes y familias en Bogotá que buscan control profesional de signos vitales a domicilio ($115.000 COP).',
+    price: '$115.000 COP',
     highlights: ['Tarifa oficial $100.000 COP en Bogotá', 'Monitoreo completo con equipos calibrados', 'Atención hoy mismo coordinada por SMD Vital'],
     suitableFor: [
       'Control de hipertensión arterial, frecuencia cardíaca y saturación de oxígeno en adultos mayores',
@@ -1319,9 +1321,9 @@ export const services: Service[] = [
     title: 'Acompañamiento a citas médicas',
     shortTitle: 'Acompañamiento',
     h1: 'Acompañamiento a citas médicas para pacientes y familias',
-    metaTitle: 'Acompañamiento a Citas Médicas Bogotá $110.000 COP (4h) | Enfermería | MedicExpress',
+    metaTitle: 'Acompañamiento a Citas Médicas Bogotá: Guía (4h) | MedicExpress',
     metaDescription:
-      'Acompañamiento a citas médicas y procedimientos en Bogotá por $110.000 COP (bloque de hasta 4 horas con profesional de enfermería). Agenda hoy por WhatsApp.',
+      'Cómo funciona el acompañamiento de enfermería a citas médicas en Bogotá por $110.000 (4h; hora extra $20.000). Ideal para adultos mayores. Sin anticipos.',
     summary:
       'Acompañamiento a citas médicas, exámenes diagnósticos y procedimientos ambulatorios en Bogotá por $110.000 COP (bloque de hasta 4 horas con profesional de enfermería). Brindamos asistencia en movilidad, registro de indicaciones médicas y acompañamiento seguro de principio a fin.',
     intent: 'Familias en Bogotá que buscan acompañamiento a citas médicas y procedimientos por $110.000 COP (bloque de hasta 4 horas con profesional de enfermería).',
@@ -1597,10 +1599,51 @@ export function normalizeOriginPath(source = '/'): string {
   return collapsed.endsWith('/') ? collapsed : `${collapsed}/`;
 }
 
-export function getWhatsappUrl(_serviceName?: string, source = '/') {
+const ROUTE_SERVICE_CODE: Record<string, string> = {
+  '/servicios-medicos/lavado-de-oido/': 'lavado_oidos',
+  '/servicios-de-enfermeria/inyectologia-a-domicilio/': 'inyectologia',
+  '/servicios-medicos/suero-multivitaminico/': 'suero_hidratacion',
+  '/servicios-medicos/cura-de-heridas-simples-y-complejas/': 'cura_heridas',
+  '/servicios-medicos/sutura-y-retiro-de-puntos/': 'retiro_puntos',
+  '/servicios-medicos/retiro-y-colocacion-de-sonda-vesical/': 'cambio_sonda_vesical',
+  '/servicios-de-enfermeria/acompanamiento-a-citas-medicas/': 'acompanamiento_citas',
+  '/servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario/': 'enfermeria',
+  '/enfermeria-a-domicilio-colombia/': 'enfermeria',
+  '/servicios-de-enfermeria/toma-de-signos-vitales/': 'signos_vitales',
+  '/servicios-medicos/terapias-respiratorias/': 'terapia_respiratoria',
+  '/servicios-medicos/teleconsulta-medica/': 'teleconsulta_general',
+  '/teleconsulta-medica-colombia/': 'teleconsulta_general',
+  '/servicios-medicos/valoracion-medica-a-domicilio/': 'consulta_medica_domiciliaria',
+  '/servicios-medicos/servicio-medico-a-domicilio/': 'consulta_medica_domiciliaria',
+  '/medico-a-domicilio-colombia/': 'consulta_medica_domiciliaria',
+  '/servicios-medicos/atencion-a-pacientes-con-covid-19/': 'consulta_medica_domiciliaria',
+  '/servicios-medicos/electrocardiografia-basica/': 'electrocardiografia',
+  '/servicios-medicos/extraccion-y-cuidado-para-unas-encarnadas/': 'una_encarnada_basica',
+  '/laboratorio-clinico/laboratorio-a-domicilio/': 'laboratorio_domicilio',
+  '/laboratorio-clinico/toma-de-muestra-a-domicilio/': 'laboratorio_domicilio',
+  '/laboratorio-clinico/toma-de-muestra-pcr-covid-19-a-domicilio/': 'laboratorio_domicilio',
+  '/laboratorio-clinico/prueba-de-antigeno-a-domicilio/': 'laboratorio_domicilio',
+  '/laboratorio-a-domicilio-colombia/': 'laboratorio_domicilio',
+};
+
+export type WhatsappUrlOptions = {
+  cta?: WhatsAppCta;
+  serviceCode?: string;
+  campaign?: string;
+};
+
+export function resolveMedicExpressServiceCode(pathname: string, explicit?: string): string {
+  if (explicit && /^[a-z0-9_-]{1,64}$/.test(explicit)) return explicit;
+  return ROUTE_SERVICE_CODE[normalizeOriginPath(pathname)] ?? 'general';
+}
+
+export function getWhatsappUrl(_serviceName?: string, source = '/', options: WhatsappUrlOptions = {}) {
   const normalizedPath = normalizeOriginPath(source);
-  const origin = `[Origen: MedicExpress | ${normalizedPath}]`;
-  const text = `Hola, vengo de MedicExpress y quiero recibir orientación para un servicio médico. Entiendo que la atención será coordinada por SMD Vital Bogotá. ${origin}`;
+  const serviceCode = resolveMedicExpressServiceCode(normalizedPath, options.serviceCode);
+  const cta = options.cta ?? 'content';
+  const campaign = options.campaign && /^[a-z0-9_-]{1,64}$/.test(options.campaign) ? options.campaign : 'organic';
+  const ctx = `[CTX:v1|brand=medicexpress|service=${serviceCode}|page=${normalizedPath}|cta=${cta}|campaign=${campaign}]`;
+  const text = `Hola, vengo de MedicExpress y quiero recibir orientación para un servicio médico. Entiendo que la atención será coordinada por SMD Vital Bogotá. ${ctx}`;
 
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

@@ -4,7 +4,7 @@ import { getWhatsappUrl } from '../data/services';
 ---
 
 <a
-  href={getWhatsappUrl(undefined, Astro.url.pathname)}
+  href={getWhatsappUrl(undefined, Astro.url.pathname, { cta: 'floating' })}
   class="whatsapp-orbit focus-ring"
   target="_blank"
   rel="noopener noreferrer"
@@ -17,7 +17,7 @@ import { getWhatsappUrl } from '../data/services';
   </span>
   <span class="whatsapp-orbit__copy">
     <strong>Agendar por WhatsApp</strong>
-    <small>Personal calificado · Atención hoy mismo</small>
+    <small>Texto o nota de voz · Sin pagos anticipados</small>
   </span>
 </a>
 

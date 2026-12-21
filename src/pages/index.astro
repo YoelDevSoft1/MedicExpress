@@ -10,9 +10,9 @@ import TrustStrip from '../components/TrustStrip.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { categories, categoryPaths, getServicesByCategory, siteConfig, absoluteUrl } from '../data/services';
 
-const title = 'Enfermería y Médicos a Domicilio Bogotá desde $95.000 COP | Atención Hoy Mismo | MedicExpress';
+const title = 'Salud a Domicilio Bogotá: Guía y Tarifas | MedicExpress';
 const description =
-  'Enfermería y médicos a domicilio en Bogotá con atención hoy mismo: inyectología $95.000 COP, lavado de oídos $140.000 COP, consulta médica $170.000 COP y teleconsulta $90.000 COP.';
+  'Guía de requisitos y tarifas oficiales en Bogotá coordinadas por SMD Vital: teleconsulta $50.000, inyectología $110.000, lavado de oídos $140.000 y sueros.';
 const nationalPages = getServicesByCategory('Cobertura nacional');
 
 const homeSchema = {
@@ -32,7 +32,7 @@ const faqs = [
   {
     question: '¿Cuánto cuestan los servicios médicos y de enfermería a domicilio en Bogotá?',
     answer:
-      'Tarifas oficiales en Bogotá: Inyectología $95.000 COP, Toma de signos vitales $100.000 COP, Retiro de sonda vesical $110.000 COP, Acompañamiento a citas médicas (hasta 4h) $110.000 COP, Retiro de puntos $120.000 COP, Lavado de oídos $140.000 COP (uno o ambos oídos), Suero de hidratación, Curación de heridas y Sutura desde $150.000 COP, Cambio/colocación de sonda vesical $170.000 COP, Consulta médica domiciliaria $170.000 COP, Turnos de enfermería 8h ($140.000 COP), 12h día ($160.000 COP), 12h noche ($170.000 COP), 24h ($310.000 COP) y Teleconsulta $90.000 COP.'
+      'Tarifas oficiales CPP en Bogotá (sin pagos anticipados en domicilios; pago al finalizar por Llave Bre-B @YOC738 sin recargo o enlace Bold tarjeta/PSE): Teleconsulta general $50.000, Inyectología $110.000 (con ampolla básica $135.000), Signos vitales $115.000, Retiro de puntos $125.000, Retiro de sonda $130.000, Lavado de oídos $140.000, Terapia respiratoria $140.000, Consulta domiciliaria $140.000, Curación/Sutura desde $150.000, Sueroterapia $165.000 / $220.000 / $270.000, Cambio sonda Foley $150.000 (tu kit) / $180.000 (látex) / $230.000 (silicona), Acompañamiento citas (4h) $110.000 y Turnos de enfermería 6h $130.000, 8h $145.000/$165.000, 12h $175.000/$200.000, 24h $350.000 (paquete 7+ días $330.000/día).'
   },
   {
     question: '¿MedicExpress y SMD Vital son lo mismo?',
@@ -66,13 +66,13 @@ const faqs = [
         {siteConfig.referralMessage}
       </p>
       <div class="mt-6 rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 text-sm text-slate-800">
-        <p class="font-extrabold text-indigo-950">Tarifas transparentes en Bogotá (COP)</p>
+        <p class="font-extrabold text-indigo-950">Tarifas vigentes en Bogotá · Sin pagos anticipados</p>
         <p class="mt-1 leading-6 text-slate-700">
-          Inyectología <strong>$95.000 COP</strong> · Lavado de oídos <strong>$140.000 COP</strong> · Sueroterapia y Curaciones <strong>desde $150.000 COP</strong> · Consulta médica <strong>$170.000 COP</strong> · Teleconsulta <strong>$90.000 COP</strong>.
+          Teleconsulta <strong>$50.000</strong> · Inyectología <strong>$110.000</strong> · Lavado de oídos <strong>$140.000</strong> · Curación/Sutura <strong>$150.000</strong> · Sueroterapia <strong>$165k/$220k/$270k</strong> · Turnos 6h–24h (<strong>$130k–$350k</strong>). Pagas al finalizar por <strong>Bre-B (@YOC738)</strong> o <strong>Bold</strong>.
         </p>
       </div>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-        <WhatsAppButton label="Agendar por WhatsApp" />
+        <WhatsAppButton label="Agendar por WhatsApp" cta="hero" />
         <a class="btn-secondary" href="#servicios">
           <span>Explorar servicios y precios</span>
           <Icon name="arrow-right" size={20} stroke-width={1.75} aria-hidden="true" />

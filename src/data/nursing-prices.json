@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-23",
-  "source": "Catálogo oficial SMD Vital Bogotá: nursingShiftPricing.ts",
+  "updatedAt": "2026-12-21",
+  "source": "Catálogo oficial SMD Vital Bogotá (Tabla Balanceada CPP)",
   "shifts": [
     {
       "code": "turno_enfermeria_4h",
@@ -10,52 +10,57 @@
     {
       "code": "turno_enfermeria_6h",
       "label": "6 horas diurnas",
-      "priceCOP": 120000
+      "priceCOP": 130000
     },
     {
       "code": "turno_enfermeria_8h_diurno",
       "label": "8 horas diurnas",
-      "priceCOP": 140000
+      "priceCOP": 145000
     },
     {
       "code": "turno_enfermeria_8h_nocturno",
       "label": "8 horas nocturnas",
-      "priceCOP": 150000
+      "priceCOP": 165000
     },
     {
       "code": "turno_enfermeria_12h_diurno",
       "label": "12 horas diurnas",
-      "priceCOP": 160000
+      "priceCOP": 175000
     },
     {
       "code": "turno_enfermeria_12h_nocturno",
       "label": "12 horas nocturnas",
-      "priceCOP": 170000
+      "priceCOP": 200000
     },
     {
       "code": "turno_enfermeria_24h",
-      "label": "24 horas ordinarias, dos relevos",
-      "priceCOP": 310000
+      "label": "24 horas ordinarias, dos relevos de 12h",
+      "priceCOP": 350000
+    },
+    {
+      "code": "paquete_recurrente_24h_7d",
+      "label": "Paquete recurrente 24 horas (7+ días, valor por día)",
+      "priceCOP": 330000
     },
     {
       "code": "turno_festivo_8h",
       "label": "Festivo: 8 horas",
-      "priceCOP": 150000
-    },
-    {
-      "code": "turno_festivo_12h",
-      "label": "Festivo: 12 horas",
       "priceCOP": 175000
     },
     {
-      "code": "turno_festivo_nocturno_12h",
-      "label": "Festivo nocturno: 12 horas",
+      "code": "turno_festivo_12h",
+      "label": "Festivo: 12 horas diurno",
       "priceCOP": 205000
     },
     {
+      "code": "turno_festivo_nocturno_12h",
+      "label": "Festivo: 12 horas nocturno",
+      "priceCOP": 230000
+    },
+    {
       "code": "turno_festivo_24h",
-      "label": "Festivo: 24 horas, dos relevos",
-      "priceCOP": 330000
+      "label": "Festivo: 24 horas, dos relevos de 12h",
+      "priceCOP": 410000
     }
   ],
   "additionalHourCOP": 20000,

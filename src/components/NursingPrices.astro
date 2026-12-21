@@ -17,7 +17,7 @@ const groups = [
         <h2 id="tarifas-enfermeria" class="mt-3 text-3xl font-black text-slate-950 md:text-4xl">Precios de enfermería y cuidado por turnos</h2>
         <p class="mt-4 max-w-3xl leading-7 text-slate-600">Compara las jornadas y consulta la que necesitas. Antes de reservar, confirmamos zona, fecha, horario, tareas, insumos y disponibilidad del auxiliar.</p>
       </div>
-      <p class="price-date">Tarifas al <time datetime={nursingPrices.updatedAt}>11 nov 2026</time><span>Pesos colombianos · COP</span></p>
+      <p class="price-date">Tarifas CPP vigentes <time datetime={nursingPrices.updatedAt}>21 dic 2026</time><span>Pesos colombianos · COP</span></p>
     </div>
     <div class="price-groups">
       {groups.map((group) => (
@@ -32,7 +32,7 @@ const groups = [
             <tbody>{group.shifts.map((shift) => (
               <tr>
                 <th scope="row">{shift.label}{shift.code.endsWith('_24h') && <span class="relay-note">2 relevos de 12 horas</span>}</th>
-                <td><a class="focus-ring price-link" href={getWhatsappUrl(`un turno de auxiliar de enfermería: ${shift.label}`, Astro.url.pathname)} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${shift.label}, ${formatCOP(shift.priceCOP)}`}><span>{formatCOP(shift.priceCOP)}</span><span aria-hidden="true">↗</span></a></td>
+                <td><a class="focus-ring price-link" href={getWhatsappUrl(`un turno de auxiliar de enfermería: ${shift.label}`, Astro.url.pathname, { cta: 'content', serviceCode: 'enfermeria' })} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${shift.label}, ${formatCOP(shift.priceCOP)}`}><span>{formatCOP(shift.priceCOP)}</span><span aria-hidden="true">↗</span></a></td>
               </tr>
             ))}</tbody>
           </table>
@@ -41,9 +41,9 @@ const groups = [
       ))}
     </div>
     <div class="additional-services">
-      <article><p class="kicker">Extensión de un servicio</p><h3>Hora adicional</h3><p class="additional-price">{formatCOP(nursingPrices.additionalHourCOP)}</p><p>No se vende como visita independiente. Confirma la extensión con coordinación. <a class="focus-ring" href={getWhatsappUrl(undefined, Astro.url.pathname)} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a></p></article>
+      <article><p class="kicker">Extensión de un servicio</p><h3>Hora adicional</h3><p class="additional-price">{formatCOP(nursingPrices.additionalHourCOP)}</p><p>No se vende como visita independiente. Confirma la extensión con coordinación. <a class="focus-ring" href={getWhatsappUrl(undefined, Astro.url.pathname, { cta: 'content', serviceCode: 'enfermeria' })} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a></p></article>
       <article><p class="kicker">Bloque mínimo de 4 horas</p><h3>Acompañamiento a citas</h3><p class="additional-price">{formatCOP(nursingPrices.appointmentSupportCOP)}</p><p>El traslado del paciente se acuerda aparte. <a class="focus-ring" href="/servicios-de-enfermeria/acompanamiento-a-citas-medicas/">Ver acompañamiento a citas →</a></p></article>
-      <article><p class="kicker">Según plan y necesidades</p><h3>Cuidado de adulto mayor</h3><p class="additional-price">Cotización por plan</p><p>Se revisan tareas, duración y nivel de dependencia antes de definir el alcance y el valor. <a class="focus-ring" href={getWhatsappUrl(undefined, Astro.url.pathname)} target="_blank" rel="noopener noreferrer">Cotizar plan por WhatsApp →</a></p></article>
+      <article><p class="kicker">Planes recurrentes 6h / 12h / 24h</p><h3>Adulto mayor y postoperatorio</h3><p class="additional-price">Paquete 24h (7+ días): $330.000/día</p><p>Red activa de enfermeras disponibles en Bogotá. Sin pagos anticipados: Bre-B (@YOC738) o Bold. <a class="focus-ring" href={getWhatsappUrl(undefined, Astro.url.pathname, { cta: 'content', serviceCode: 'enfermeria' })} target="_blank" rel="noopener noreferrer">Cotizar plan por WhatsApp →</a></p></article>
     </div>
     <div class="care-notes grid gap-8 lg:grid-cols-[0.7fr_1fr] lg:items-start">
       <ServicePhoto name="cuidado-nocturno" />

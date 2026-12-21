@@ -7,12 +7,12 @@ const html = readFileSync(new URL('../dist/servicios-de-enfermeria/enfermeria-a-
 
 test('all approved nursing shifts and complementary prices remain exact', () => {
   const expected = {
-    turno_enfermeria_4h: 110000, turno_enfermeria_6h: 120000,
-    turno_enfermeria_8h_diurno: 140000, turno_enfermeria_8h_nocturno: 150000,
-    turno_enfermeria_12h_diurno: 160000, turno_enfermeria_12h_nocturno: 170000,
-    turno_enfermeria_24h: 310000, turno_festivo_8h: 150000,
-    turno_festivo_12h: 175000, turno_festivo_nocturno_12h: 205000,
-    turno_festivo_24h: 330000,
+    turno_enfermeria_4h: 110000, turno_enfermeria_6h: 130000,
+    turno_enfermeria_8h_diurno: 145000, turno_enfermeria_8h_nocturno: 165000,
+    turno_enfermeria_12h_diurno: 175000, turno_enfermeria_12h_nocturno: 200000,
+    turno_enfermeria_24h: 350000, paquete_recurrente_24h_7d: 330000,
+    turno_festivo_8h: 175000, turno_festivo_12h: 205000,
+    turno_festivo_nocturno_12h: 230000, turno_festivo_24h: 410000,
   };
   assert.deepEqual(Object.fromEntries(data.shifts.map(({ code, priceCOP }) => [code, priceCOP])), expected);
   assert.equal(data.additionalHourCOP, 20000);
@@ -34,13 +34,13 @@ test('price links request the selected shift through the current WhatsApp', () =
     assert.equal(url.pathname, '/573202252996');
     assert.equal(
       url.searchParams.get('text'),
-      'Hola, vengo de MedicExpress y quiero recibir orientación para un servicio médico. Entiendo que la atención será coordinada por SMD Vital Bogotá. [Origen: MedicExpress | /servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario/]'
+      'Hola, vengo de MedicExpress y quiero recibir orientación para un servicio médico. Entiendo que la atención será coordinada por SMD Vital Bogotá. [CTX:v1|brand=medicexpress|service=enfermeria|page=/servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario/|cta=content|campaign=organic]'
     );
   }
 });
 
 test('SEO identity and essential care conditions remain visible', () => {
-  assert(html.includes('<title>Auxiliar de enfermería a domicilio Bogotá | MedicExpress</title>'));
+  assert(html.includes('<title>Turnos de Enfermería Bogotá: Planes 6h, 12h y 24h | MedicExpress</title>'));
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert(/<h1\b[^>]*>\s*Enfermería domiciliaria y apoyo hospitalario\s*<\/h1>/.test(html));
   assert(html.includes('https://medicexpress.com.co/servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario/'));
@@ -48,6 +48,7 @@ test('SEO identity and essential care conditions remain visible', () => {
   assert(html.includes('dos relevos de 12 horas'));
   assert(html.includes('No se vende como visita independiente'));
   assert(html.includes('El traslado del paciente se acuerda aparte'));
-  assert(html.includes('Cotización por plan'));
+  assert(html.includes('Paquete 24h (7+ días): $330.000/día'));
   assert(!html.includes('573042912564'));
+  assert(!/nequi/i.test(html));
 });

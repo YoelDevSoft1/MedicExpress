@@ -67,8 +67,9 @@ const medicalBusinessNode: Record<string, unknown> = {
   image: resolvedOgImage,
   description: siteConfig.defaultDescription,
   telephone: siteConfig.phone,
-  priceRange: '$90.000 - $310.000 COP',
+  priceRange: '$50.000 - $410.000 COP',
   currenciesAccepted: 'COP',
+  paymentAccepted: 'Llave Bre-B (@YOC738) sin recargo, Enlace Bold (Tarjeta de crédito/débito, PSE)',
   areaServed: BOGOTA_LOCALITIES_AREA_SERVED,
    ...(canonicalPath === '/'
     ? {
@@ -174,6 +175,25 @@ const identity = {
       </main>
       <Footer />
     </div>
+    <script is:inline>
+      (() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const raw = (params.get('utm_campaign') || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').slice(0, 64);
+          if (raw) sessionStorage.setItem('mx_utm_campaign', raw);
+          const camp = raw || sessionStorage.getItem('mx_utm_campaign') || '';
+          if (!camp || camp === 'organic') return;
+          document.addEventListener('click', (event) => {
+            const link = event.target && event.target.closest ? event.target.closest('a[href*="wa.me/"]') : null;
+            if (!link) return;
+            const href = link.getAttribute('href') || '';
+            if (href.includes('campaign%3Dorganic')) {
+              link.setAttribute('href', href.replace('campaign%3Dorganic', `campaign%3D${encodeURIComponent(camp)}`));
+            }
+          }, { capture: true, passive: true });
+        } catch {}
+      })();
+    </script>
   </body>
 </html>
 

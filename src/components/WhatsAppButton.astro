@@ -1,10 +1,12 @@
 ﻿---
 import Icon from './Icon.astro';
-import { getWhatsappUrl } from '../data/services';
+import { getWhatsappUrl, type WhatsAppCta } from '../data/services';
 
 type Props = {
   label?: string;
   serviceName?: string;
+  serviceCode?: string;
+  cta?: WhatsAppCta;
   variant?: 'primary' | 'secondary';
   class?: string;
 };
@@ -12,6 +14,8 @@ type Props = {
 const {
   label = 'Consultar por WhatsApp',
   serviceName,
+  serviceCode,
+  cta = 'content',
   variant = 'primary',
   class: className = ''
 } = Astro.props;
@@ -19,7 +23,7 @@ const {
 
 <a
   class:list={[variant === 'primary' ? 'btn-primary' : 'btn-secondary', 'focus-ring', className]}
-  href={getWhatsappUrl(serviceName, Astro.url.pathname)}
+  href={getWhatsappUrl(serviceName, Astro.url.pathname, { cta, serviceCode })}
   target="_blank"
   rel="noopener noreferrer"
 >
