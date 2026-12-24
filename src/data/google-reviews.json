@@ -12,9 +12,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Lavado de oídos a domicilio",
+      "serviceEn": "Mobile ear wax removal",
       "dateLabel": "Dic 2026",
+      "dateLabelEn": "Dec 2026",
       "source": "verified",
-      "text": "Puntual y cuidadoso. Recibí el servicio de lavado de oídos en Bogotá y todo salió excelente."
+      "text": "Puntual y cuidadoso. Recibí el servicio de lavado de oídos en Bogotá y todo salió excelente.",
+      "textEn": "Punctual and careful. I received the ear wax removal service in Bogotá and everything turned out excellent."
     },
     {
       "id": "rev-2026-12-02",
@@ -22,9 +25,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Cambio de sonda vesical",
+      "serviceEn": "Foley catheter change",
       "dateLabel": "Dic 2026",
+      "dateLabelEn": "Dec 2026",
       "source": "verified",
-      "text": "Muy cordial y comprometido con el procedimiento. Excelente trato profesional en casa."
+      "text": "Muy cordial y comprometido con el procedimiento. Excelente trato profesional en casa.",
+      "textEn": "Very cordial and committed to the procedure. Excellent professional care at home."
     },
     {
       "id": "rev-2026-11-22",
@@ -32,9 +38,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Lavado de oídos a domicilio",
+      "serviceEn": "Mobile ear wax removal",
       "dateLabel": "Nov 2026",
+      "dateLabelEn": "Nov 2026",
       "source": "verified",
-      "text": "Excelente servicio el de la enfermera, muy cuidadosa y profesional durante toda la visita."
+      "text": "Excelente servicio el de la enfermera, muy cuidadosa y profesional durante toda la visita.",
+      "textEn": "Excellent service from the nurse, very careful and professional throughout the entire visit."
     },
     {
       "id": "rev-2026-11-16",
@@ -42,9 +51,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Cambio de sonda vesical",
+      "serviceEn": "Foley catheter change",
       "dateLabel": "Nov 2026",
+      "dateLabelEn": "Nov 2026",
       "source": "verified",
-      "text": "Puntual, informativo y aclaró muchas dudas del estado del paciente con total tranquilidad."
+      "text": "Puntual, informativo y aclaró muchas dudas del estado del paciente con total tranquilidad.",
+      "textEn": "Punctual, informative, and answered many questions about the patient's condition with complete reassurance."
     },
     {
       "id": "rev-2026-11-09",
@@ -52,9 +64,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Acompañamiento a citas médicas",
+      "serviceEn": "Medical appointment escort",
       "dateLabel": "Nov 2026",
+      "dateLabelEn": "Nov 2026",
       "source": "verified",
-      "text": "Súper puntual y amable. Nos dio mucha tranquilidad durante toda la cita médica."
+      "text": "Súper puntual y amable. Nos dio mucha tranquilidad durante toda la cita médica.",
+      "textEn": "Super punctual and kind. Gave us great peace of mind throughout the entire medical appointment."
     },
     {
       "id": "rev-2026-10-15",
@@ -62,9 +77,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Lavado de oídos a domicilio",
+      "serviceEn": "Mobile ear wax removal",
       "dateLabel": "Oct 2026",
+      "dateLabelEn": "Oct 2026",
       "source": "verified",
-      "text": "Quedé muy contenta con la atención recibida en casa, muchas gracias al equipo."
+      "text": "Quedé muy contenta con la atención recibida en casa, muchas gracias al equipo.",
+      "textEn": "I was very happy with the care received at home, many thanks to the team."
     },
     {
       "id": "rev-2026-09-21",
@@ -72,9 +90,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Sutura a domicilio",
+      "serviceEn": "Home suture care",
       "dateLabel": "Sep 2026",
+      "dateLabelEn": "Sep 2026",
       "source": "verified",
-      "text": "Excelente servicio. Muy amable y profesional en el procedimiento domiciliario."
+      "text": "Excelente servicio. Muy amable y profesional en el procedimiento domiciliario.",
+      "textEn": "Excellent service. Very kind and professional during the home procedure."
     },
     {
       "id": "rev-2026-09-11",
@@ -82,9 +103,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Lavado de oídos a domicilio",
+      "serviceEn": "Mobile ear wax removal",
       "dateLabel": "Sep 2026",
+      "dateLabelEn": "Sep 2026",
       "source": "verified",
-      "text": "El profesional muy amable, generoso y cuidadoso con el trabajo realizado en casa."
+      "text": "El profesional muy amable, generoso y cuidadoso con el trabajo realizado en casa.",
+      "textEn": "The clinician was very kind, generous, and careful with the work performed at home."
     },
     {
       "id": "rev-2026-09-03",
@@ -92,9 +116,12 @@
       "location": "Bogotá",
       "rating": 5,
       "service": "Lavado de oídos a domicilio",
+      "serviceEn": "Mobile ear wax removal",
       "dateLabel": "Sep 2026",
+      "dateLabelEn": "Sep 2026",
       "source": "verified",
-      "text": "Muy puntual y cuidadoso el profesional que realizó la atención a domicilio."
+      "text": "Muy puntual y cuidadoso el profesional que realizó la atención a domicilio.",
+      "textEn": "Very punctual and careful professional who performed the home care visit."
     }
   ]
 }
