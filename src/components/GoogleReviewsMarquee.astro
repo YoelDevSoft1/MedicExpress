@@ -12,7 +12,7 @@ const minRating = reviewsData.minRating ?? 4;
 const filteredReviews = reviewsData.reviews.filter(
   (review) => review.rating >= minRating && review.text.trim().length >= 12
 );
-const googleProfileUrl = reviewsData.googleProfileUrl;
+const googleProfileUrl = reviewsData.googleReviewUrl || reviewsData.googleProfileUrl;
 ---
 
 {filteredReviews.length > 0 && (

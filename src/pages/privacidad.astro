@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { absoluteUrl } from '../data/services';
+
+const title = 'Política de Privacidad y Ley 1581 | MedicExpress';
+const description =
+  'Política de tratamiento de datos personales y datos sensibles en salud (Ley 1581/2012 Art. 5, 9 y 26) de MedicExpress, operado tecnológicamente por Viotech Solutions S.A.S. con SMD Vital Bogotá.';
+
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: absoluteUrl('/privacidad/'),
+  inLanguage: 'es-CO'
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/privacidad/" jsonLd={privacySchema}>
+  <section class="container py-10 md:py-16">
+    <Breadcrumbs items={[
+      { name: 'Inicio', path: '/' },
+      { name: 'Política de Privacidad', path: '/privacidad/' }
+    ]} />
+
+    <article class="mt-8 max-w-4xl space-y-6 rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <div>
+        <p class="kicker">Habeas Data · Ley 1581 de 2012</p>
+        <h1 class="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
+          Política de Privacidad y Tratamiento de Datos Sensibles en Salud
+        </h1>
+        <p class="mt-3 text-sm font-semibold text-slate-500">Última actualización: 23 de diciembre de 2026</p>
+      </div>
+
+      <p class="text-base leading-7 text-slate-700">
+        <strong>MedicExpress</strong> (<code>https://medicexpress.com.co</code>) es un canal comercial de orientación en salud domiciliaria coordinado operativamente con <strong>SMD Vital Bogotá</strong> y respaldado tecnológicamente por <strong>Viotech Solutions S.A.S.</strong> (Responsable del Tratamiento en Bogotá D.C., Colombia), en estricto cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto 1377 de 2013</strong> y la <strong>Resolución 1995 de 1999</strong>.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-950">1. Datos personales y datos sensibles (Art. 5 y 9, Ley 1581/2012)</h2>
+      <p class="text-sm leading-7 text-slate-700">
+        Recopilamos únicamente la información necesaria para validar cobertura, disponibilidad clínica y coordinación del servicio: nombre, teléfono WhatsApp, dirección o localidad, y datos sensibles relacionados con la salud que el paciente o acudiente suministre voluntariamente (motivo de consulta, alergias, signos de alarma, órdenes médicas o fotografías clínicas enviadas para valoración). Ningún titular está obligado a entregar datos sensibles, aunque la información básica de seguridad clínica es necesaria para determinar la viabilidad de un procedimiento en casa.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-950">2. Autorización expresa en primer contacto (Web y WhatsApp)</h2>
+      <p class="text-sm leading-7 text-slate-700">
+        Al iniciar conversación desde los botones oficiales de WhatsApp de <code>medicexpress.com.co</code> (mediante texto, nota de voz o archivo adjunto), otorgas autorización previa, expresa e informada para coordinar tu atención con profesionales registrados en <strong>ReTHUS</strong>, emitir actas digitales de consentimiento informado cuando aplique, soportar pagos mediante <strong>Llave Bre-B (@YOC738)</strong> o <strong>enlace Bold</strong> y conservar trazabilidad segura de tu autorización en base de datos electrónica (<strong>PostgreSQL</strong>).
+      </p>
+
+      <h2 class="text-xl font-black text-slate-950">3. Transferencia y transmisión internacional de datos (Art. 26, Ley 1581/2012)</h2>
+      <p class="text-sm leading-7 text-slate-700">
+        Para operar los canales de mensajería, transcripción de notas de voz y alojamiento seguro en la nube (incluyendo servidores en Estados Unidos y/o la Unión Europea), <strong>Viotech Solutions S.A.S.</strong> podrá transmitir o transferir datos personales a proveedores tecnológicos internacionales bajo estándares adecuados de confidencialidad y cifrado, conforme al artículo 26 de la Ley 1581 de 2012.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-950">4. Derechos ARCO y canales de atención</h2>
+      <p class="text-sm leading-7 text-slate-700">
+        Puedes ejercer en cualquier momento tus derechos a conocer, actualizar, rectificar, solicitar prueba de autorización o revocar/suprimir tus datos (salvo obligación legal de custodia clínica conforme a la Resolución 1995 de 1999) escribiendo a{' '}
+        <a href="mailto:salud@smdvitalbogota.com" class="font-bold text-indigo-700 underline">salud@smdvitalbogota.com</a> con el asunto <strong>"Solicitud Habeas Data — Ley 1581"</strong> o al WhatsApp oficial <code>+57 320 225 2996</code>.
+      </p>
+    </article>
+  </section>
+</BaseLayout>

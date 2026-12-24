@@ -1,8 +1,17 @@
 ﻿import { categoryPaths, services, siteConfig } from '../data/services';
+import { MEDICEXPRESS_ZONES } from '../data/local-zones';
 
 const categoryUrls = Object.values(categoryPaths);
+const zoneUrls = MEDICEXPRESS_ZONES.map((zone) => `/bogota/${zone.slug}/`);
 const urls = Array.from(
-  new Set(['/', ...categoryUrls, '/guias/coordinar-cuidado-domiciliario/', ...services.map((service) => `/${service.slug}/`)])
+  new Set([
+    '/',
+    ...categoryUrls,
+    '/guias/coordinar-cuidado-domiciliario/',
+    '/privacidad/',
+    ...zoneUrls,
+    ...services.map((service) => `/${service.slug}/`),
+  ])
 );
 
 export async function GET() {

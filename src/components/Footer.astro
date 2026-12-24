@@ -53,15 +53,20 @@ import { categories, categoryPaths, getServicesByCategory, getSmdReferralUrl, si
 
   <div class="border-t border-white/10">
     <div class="container flex flex-col gap-3 py-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
-      <p>© {new Date().getFullYear()} MedicExpress. Dominio independiente conectado comercialmente con SMD Vital.</p>
-      <a
-        href={getSmdReferralUrl('/', 'footer_smd_vital')}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-slate-200"
-      >
-        Sitio principal: SMD Vital Bogotá
-      </a>
+      <p>© {new Date().getFullYear()} MedicExpress · Operación tecnológica Viotech Solutions S.A.S. en coordinación con SMD Vital Bogotá.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacidad/" class="underline hover:text-slate-200">
+          Política de Privacidad (Ley 1581/2012)
+        </a>
+        <a
+          href={getSmdReferralUrl('/', 'footer_smd_vital')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-slate-200"
+        >
+          Sitio principal: SMD Vital Bogotá
+        </a>
+      </div>
     </div>
   </div>
   <p class="container pb-5 text-xs leading-5 text-slate-300">Imágenes ilustrativas creadas con IA; no representan al equipo ni a pacientes reales.</p>
