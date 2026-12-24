@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ConversionPanel from '../../components/ConversionPanel.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import GoogleReviewsMarquee from '../../components/GoogleReviewsMarquee.astro';
+import Icon from '../../components/Icon.astro';
+import ServicePhoto from '../../components/ServicePhoto.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { absoluteUrl } from '../../data/services';
+import { MX_ENGLISH_PAGES, type MxEnglishPage } from '../../data/english-pages';
+
+export function getStaticPaths() {
+  return MX_ENGLISH_PAGES.map((page) => ({
+    params: { slug: page.slug },
+    props: { page }
+  }));
+}
+
+type Props = {
+  page: MxEnglishPage;
+};
+
+const { page } = Astro.props;
+const canonicalPath = `/en/${page.slug}/`;
+const otherPages = MX_ENGLISH_PAGES.filter((p) => p.slug !== page.slug);
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: page.h1,
+  description: page.metaDescription,
+  url: absoluteUrl(canonicalPath),
+  inLanguage: 'en',
+  about: {
+    '@type': 'Service',
+    name: page.h1,
+    provider: { '@id': absoluteUrl('/#medicalbusiness') },
+    areaServed: { '@type': 'City', name: `${page.city}, Colombia` }
+  }
+};
+---
+
+<BaseLayout title={page.metaTitle} description={page.metaDescription} canonicalPath={canonicalPath} lang="en" preloadPhoto="auxiliar-cuidado" jsonLd={pageSchema}>
+  <section class="container py-10 md:py-16">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <Breadcrumbs items={[
+        { name: 'Inicio', path: '/' },
+        { name: 'English', path: '/en/' },
+        { name: page.city, path: canonicalPath }
+      ]} />
+      <a href={page.esAlternatePath} class="rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold text-indigo-900 hover:bg-indigo-100">
+        Ver en Español (ES)
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div>
+        <p class="kicker">{page.badge}</p>
+        <h1 class="mt-3 text-balance text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
+          {page.h1}
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">{page.intro}</p>
+
+        <div class="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4">
+          <p class="text-base font-extrabold text-indigo-950">{page.priceHighlight}</p>
+          <p class="mt-1 text-xs leading-5 text-slate-700">{page.priceSubtext}</p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold text-slate-700">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Icon name="shield-check" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            ReTHUS-Certified Nurses (Spanish on-site)
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Icon name="certificate" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            24/7 English WhatsApp Concierge
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Icon name="circle-check" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            $0 Upfront · International Cards (Bold)
+          </span>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <WhatsAppButton label={`Book in ${page.city} (WhatsApp)`} cta="hero" lang="en" serviceCode={page.serviceCode} />
+          <a class="btn-secondary" href="/en/">All English Services</a>
+        </div>
+
+        <p class="mt-3 text-xs leading-5 text-slate-500">
+          By messaging us on WhatsApp you consent to health data processing under Colombian{' '}
+          <a href="/privacidad/" class="font-semibold text-indigo-700 underline">Law 1581/2012 (Art. 5, 9 &amp; 26 — Viotech Solutions S.A.S.)</a>.
+        </p>
+      </div>
+
+      <aside class="surface rounded-[28px] p-6">
+        <ServicePhoto name="auxiliar-cuidado" priority />
+        <h2 class="mt-5 text-lg font-black text-slate-950">Priority zones in {page.city}</h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {page.areas.map((area) => (
+            <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-900">{area}</span>
+          ))}
+        </div>
+        <p class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-5 text-slate-700">
+          <strong>Language transparency:</strong> Coordinate 24/7 in English, Portuguese or French on WhatsApp (including live translation during your visit). Our certified Colombian nurses speak Spanish on-site.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <GoogleReviewsMarquee compact />
+
+  <section class="section bg-white">
+    <div class="container">
+      <h2 class="text-3xl font-black tracking-tight text-slate-950">Procedures &amp; Transparent Pricing</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {page.offerings.map((item) => (
+          <article class="flex flex-col justify-between rounded-[24px] border border-slate-200 bg-slate-50/70 p-6">
+            <div>
+              <h3 class="text-lg font-black text-slate-950">{item.name}</h3>
+              <p class="mt-2 text-base font-extrabold text-indigo-800">{item.copPrice} <span class="text-xs font-semibold text-slate-500">({item.usdApprox})</span></p>
+              <p class="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p>
+            </div>
+            <div class="mt-5 border-t border-slate-200 pt-4">
+              <WhatsAppButton label="Book on WhatsApp" cta="content" lang="en" serviceCode={item.serviceCode} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-[24px] border border-slate-200 bg-slate-50 p-6">
+        <h3 class="text-base font-black text-slate-950">Other English services &amp; pilot cities</h3>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {otherPages.map((other) => (
+            <a href={`/en/${other.slug}/`} class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:border-indigo-300 hover:text-indigo-700">
+              {other.h1} →
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={page.faqs} />
+  <ConversionPanel title={`Check availability in ${page.city} on WhatsApp`} text="English WhatsApp concierge 24/7, certified ReTHUS nurses, zero upfront payments and international card payment via Bold." />
+</BaseLayout>

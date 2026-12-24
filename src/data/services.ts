@@ -1624,12 +1624,22 @@ const ROUTE_SERVICE_CODE: Record<string, string> = {
   '/laboratorio-clinico/toma-de-muestra-pcr-covid-19-a-domicilio/': 'laboratorio_domicilio',
   '/laboratorio-clinico/prueba-de-antigeno-a-domicilio/': 'laboratorio_domicilio',
   '/laboratorio-a-domicilio-colombia/': 'laboratorio_domicilio',
+  '/en/iv-drip-bogota/': 'sueroterapia_formulada',
+  '/en/ear-wax-removal-bogota/': 'lavado_oidos',
+  '/en/home-nurse-post-op-bogota/': 'enfermeria',
+  '/en/medellin/': 'enfermeria',
+  '/en/cartagena/': 'suero_hidratacion',
+  '/en/cali/': 'enfermeria',
+  '/ciudades/medellin/': 'enfermeria',
+  '/ciudades/cartagena/': 'suero_hidratacion',
+  '/ciudades/cali/': 'enfermeria',
 };
 
 export type WhatsappUrlOptions = {
   cta?: WhatsAppCta;
   serviceCode?: string;
   campaign?: string;
+  lang?: 'es' | 'en';
 };
 
 export function resolveMedicExpressServiceCode(pathname: string, explicit?: string): string {
@@ -1643,7 +1653,10 @@ export function getWhatsappUrl(_serviceName?: string, source = '/', options: Wha
   const cta = options.cta ?? 'content';
   const campaign = options.campaign && /^[a-z0-9_-]{1,64}$/.test(options.campaign) ? options.campaign : 'organic';
   const ctx = `[CTX:v1|brand=medicexpress|service=${serviceCode}|page=${normalizedPath}|cta=${cta}|campaign=${campaign}]`;
-  const text = `Hola, vengo de MedicExpress y quiero recibir orientación para un servicio médico. Entiendo que la atención será coordinada por SMD Vital Bogotá. ${ctx}`;
+  const isEnglish = options.lang === 'en' || normalizedPath.startsWith('/en/');
+  const text = isEnglish
+    ? `Hello, I'm coming from MedicExpress (English page) and would like to coordinate a home nursing service. I understand care is coordinated by SMD Vital Bogotá. ${ctx}`
+    : `Hola, vengo de MedicExpress y quiero recibir orientación para un servicio médico. Entiendo que la atención será coordinada por SMD Vital Bogotá. ${ctx}`;
 
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

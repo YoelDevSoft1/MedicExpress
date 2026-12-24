@@ -19,8 +19,8 @@ const pages = walk(fileURLToPath(new URL('../dist/', import.meta.url))).map(file
 });
 
 test('all published routes keep a single H1, canonical and a consistent organizational identity', () => {
-  assert.equal(pages.length, 37);
-  assert.equal(sitemap.size, 37);
+  assert.equal(pages.length, 47);
+  assert.equal(sitemap.size, 47);
   for (const page of pages) {
     assert.ok(sitemap.has(page.canonical), page.canonical);
     assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1, page.canonical);

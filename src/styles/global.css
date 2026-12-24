@@ -31,9 +31,9 @@ a {
 }
 
 main h1 {
-  font-size: clamp(2.25rem, 1.65rem + 2.1vw, 4rem);
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+  font-size: clamp(2rem, 1.55rem + 2vw, 3.75rem);
+  line-height: 1.18;
+  overflow-wrap: break-word;
 }
 
 main .grid > * {
@@ -41,8 +41,8 @@ main .grid > * {
 }
 
 .page-heading {
-  font-size: clamp(2.125rem, 1.5rem + 2vw, 3.5rem);
-  line-height: 1.12;
+  font-size: clamp(1.95rem, 1.45rem + 1.9vw, 3.35rem);
+  line-height: 1.18;
   max-width: 22ch;
 }
 
@@ -192,10 +192,15 @@ button:focus-visible {
 }
 
 @media (max-width: 639px) {
+  main h1,
+  .page-heading {
+    font-size: clamp(1.85rem, 6.2vw, 2.45rem);
+    line-height: 1.22;
+  }
   main h2.text-4xl,
   main h2.text-3xl {
-    font-size: 1.75rem;
-    line-height: 1.2;
+    font-size: 1.65rem;
+    line-height: 1.25;
   }
 }
 

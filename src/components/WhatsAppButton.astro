@@ -7,6 +7,7 @@ type Props = {
   serviceName?: string;
   serviceCode?: string;
   cta?: WhatsAppCta;
+  lang?: 'es' | 'en';
   variant?: 'primary' | 'secondary';
   class?: string;
 };
@@ -16,6 +17,7 @@ const {
   serviceName,
   serviceCode,
   cta = 'content',
+  lang,
   variant = 'primary',
   class: className = ''
 } = Astro.props;
@@ -23,7 +25,7 @@ const {
 
 <a
   class:list={[variant === 'primary' ? 'btn-primary' : 'btn-secondary', 'focus-ring', className]}
-  href={getWhatsappUrl(serviceName, Astro.url.pathname, { cta, serviceCode })}
+  href={getWhatsappUrl(serviceName, Astro.url.pathname, { cta, serviceCode, lang })}
   target="_blank"
   rel="noopener noreferrer"
 >

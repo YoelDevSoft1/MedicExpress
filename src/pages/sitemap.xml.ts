@@ -1,8 +1,12 @@
 ﻿import { categoryPaths, services, siteConfig } from '../data/services';
 import { MEDICEXPRESS_ZONES } from '../data/local-zones';
+import { MEDICEXPRESS_PILOT_CITIES } from '../data/pilot-cities';
+import { MX_ENGLISH_PAGES } from '../data/english-pages';
 
 const categoryUrls = Object.values(categoryPaths);
 const zoneUrls = MEDICEXPRESS_ZONES.map((zone) => `/bogota/${zone.slug}/`);
+const pilotUrls = MEDICEXPRESS_PILOT_CITIES.map((city) => `/ciudades/${city.slug}/`);
+const englishUrls = ['/en/', ...MX_ENGLISH_PAGES.map((page) => `/en/${page.slug}/`)];
 const urls = Array.from(
   new Set([
     '/',
@@ -10,6 +14,8 @@ const urls = Array.from(
     '/guias/coordinar-cuidado-domiciliario/',
     '/privacidad/',
     ...zoneUrls,
+    ...pilotUrls,
+    ...englishUrls,
     ...services.map((service) => `/${service.slug}/`),
   ])
 );

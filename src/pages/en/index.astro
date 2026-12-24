@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ConversionPanel from '../../components/ConversionPanel.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import GoogleReviewsMarquee from '../../components/GoogleReviewsMarquee.astro';
+import Icon from '../../components/Icon.astro';
+import ServicePhoto from '../../components/ServicePhoto.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { absoluteUrl } from '../../data/services';
+import { MX_ENGLISH_PAGES } from '../../data/english-pages';
+
+const title = 'On-Demand Home Nursing & IV Drip Bogotá (English) | MedicExpress';
+const description =
+  'Pay-per-visit home nursing in Bogotá with no membership: IV drip ($165k–$270k), ear wax removal ($140k), post-op nurse, wound care & injections. 24/7 English WhatsApp concierge.';
+
+const bogotaPages = MX_ENGLISH_PAGES.filter((p) => !p.isPilot);
+const pilotPages = MX_ENGLISH_PAGES.filter((p) => p.isPilot);
+
+const faqs = [
+  { question: 'Do the nurses speak English?', answer: 'To be 100% transparent: our ReTHUS-certified Colombian nurses speak Spanish on-site, while our 24/7 multilingual WhatsApp concierge handles booking, clinical intake, live chat translation and post-visit care instructions in English, Portuguese or French.' },
+  { question: 'Do I need a monthly plan or Colombian ID to book?', answer: 'No. MedicExpress coordinates on-demand single visits through SMD Vital Bogotá with zero upfront payment. Pay at completion with international Visa, Mastercard or Amex via Bold.' },
+  { question: 'Which cities are available?', answer: 'Bogotá operates daily across Chapinero, Chicó, Usaquén, Cedritos, Suba and Teusaquillo. Medellín, Cartagena and Cali are in scheduled pilot expansion (availability confirmed via WhatsApp before booking).' }
+];
+
+const enHubSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: title,
+  description,
+  url: absoluteUrl('/en/'),
+  inLanguage: 'en'
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/en/" lang="en" preloadPhoto="auxiliar-cuidado" jsonLd={enHubSchema}>
+  <section class="container py-10 md:py-16">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <Breadcrumbs items={[
+        { name: 'Inicio', path: '/' },
+        { name: 'English', path: '/en/' }
+      ]} />
+      <a href="/" class="rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold text-indigo-900 hover:bg-indigo-100">
+        Ver en Español (ES)
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div>
+        <p class="kicker">On-Demand Hotel &amp; Home Nursing · No Membership Needed</p>
+        <h1 class="mt-3 text-balance text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
+          Mobile IV Drip &amp; Certified Home Nursing in Bogotá
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+          Fast pay-per-visit nursing care at your hotel, Airbnb or home coordinated by <strong>SMD Vital Bogotá</strong>. Book effortlessly in <strong>English, Portuguese or French</strong> via our 24/7 WhatsApp concierge — our <strong>ReTHUS-certified Colombian nurses</strong> (Spanish-speaking on-site) arrive with sterile supplies and live chat translation.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold text-slate-700">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Icon name="shield-check" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            ReTHUS-Certified Nurses (Spanish on-site)
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Icon name="certificate" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            24/7 English WhatsApp Concierge
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Icon name="circle-check" class="text-indigo-700" size={16} stroke-width={1.75} aria-hidden="true" />
+            $0 Upfront · International Cards (Bold)
+          </span>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <WhatsAppButton label="Chat in English on WhatsApp" cta="hero" lang="en" serviceCode="enfermeria" />
+          <a class="btn-secondary" href="#en-services">View COP &amp; USD Prices</a>
+        </div>
+
+        <p class="mt-3 text-xs leading-5 text-slate-500">
+          By messaging us on WhatsApp you consent to health data handling under Colombian{' '}
+          <a href="/privacidad/" class="font-semibold text-indigo-700 underline">Law 1581/2012 (Art. 5, 9 &amp; 26 — Viotech Solutions S.A.S.)</a>.
+        </p>
+      </div>
+
+      <aside class="surface rounded-[28px] p-6">
+        <ServicePhoto name="auxiliar-cuidado" priority />
+        <h2 class="mt-5 text-lg font-black text-slate-950">Simple 3-Step Bilingual Flow</h2>
+        <ol class="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+          <li><strong>1. Message in English:</strong> Text or voice note on WhatsApp with your hotel/Airbnb neighborhood and needed care.</li>
+          <li><strong>2. Certified Visit:</strong> A verified ReTHUS nurse performs the procedure with sterile supplies and live chat translation support.</li>
+          <li><strong>3. Pay After Care:</strong> Secure international Visa, Mastercard or Amex payment link (Bold) — zero upfront deposits.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <GoogleReviewsMarquee compact />
+
+  <section id="en-services" class="section bg-white">
+    <div class="container">
+      <p class="kicker">Bogotá Daily Operations · Transparent COP &amp; USD Pricing</p>
+      <h2 class="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
+        Home Nursing &amp; IV Services for Visitors and Expats
+      </h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {bogotaPages.map((page) => (
+          <article class="flex flex-col justify-between rounded-[24px] border border-slate-200 bg-slate-50/70 p-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">{page.city}</span>
+              <h3 class="mt-1 text-xl font-black text-slate-950">
+                <a class="hover:text-indigo-700" href={`/en/${page.slug}/`}>{page.h1}</a>
+              </h3>
+              <p class="mt-2 text-sm font-extrabold text-indigo-800">{page.priceHighlight}</p>
+              <p class="mt-2 text-sm leading-6 text-slate-600">{page.intro}</p>
+            </div>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+              <WhatsAppButton label="Book on WhatsApp" cta="content" lang="en" serviceCode={page.serviceCode} />
+              <a class="text-xs font-bold text-indigo-700 underline" href={`/en/${page.slug}/`}>Details</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-[28px] border border-amber-200 bg-amber-50/60 p-6 sm:p-8">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Pilot Expansion Cities (Pre-Confirmed via WhatsApp)</p>
+        <h3 class="mt-1 text-2xl font-black text-slate-950">Medellín, Cartagena &amp; Cali Pilot Coverage</h3>
+        <div class="mt-5 grid gap-4 md:grid-cols-3">
+          {pilotPages.map((pilot) => (
+            <a href={`/en/${pilot.slug}/`} class="rounded-2xl border border-amber-200 bg-white p-5 transition hover:border-indigo-300">
+              <span class="text-[11px] font-extrabold uppercase text-amber-800">Pilot Expansion</span>
+              <p class="mt-1 text-lg font-black text-slate-950">{pilot.city} Nursing &amp; IV</p>
+              <p class="mt-1 text-xs font-semibold text-slate-600">{pilot.priceHighlight}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={faqs} />
+  <ConversionPanel title="Book certified home nursing in English on WhatsApp" text="Tell us your hotel or neighborhood in Bogotá (or pilot cities Medellín, Cartagena, Cali) and needed service. Zero prepayment — pay by international Bold card link after completion." />
+</BaseLayout>

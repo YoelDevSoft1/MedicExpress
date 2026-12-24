@@ -10,6 +10,7 @@ type Props = {
   title: string;
   description: string;
   canonicalPath?: string;
+  lang?: string;
   ogImage?: string;
   preloadPhoto?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -19,10 +20,23 @@ const {
   title,
   description,
   canonicalPath = '/',
+  lang,
   ogImage,
   preloadPhoto,
   jsonLd = []
 } = Astro.props;
+
+const resolvedLang = lang ?? (canonicalPath.startsWith('/en/') ? 'en' : 'es-CO');
+const HREFLANG_PAIRS: Array<[string, string]> = [
+  ['/', '/en/'],
+  ['/servicios-medicos/suero-multivitaminico/', '/en/iv-drip-bogota/'],
+  ['/servicios-medicos/lavado-de-oido/', '/en/ear-wax-removal-bogota/'],
+  ['/servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario/', '/en/home-nurse-post-op-bogota/'],
+  ['/ciudades/medellin/', '/en/medellin/'],
+  ['/ciudades/cartagena/', '/en/cartagena/'],
+  ['/ciudades/cali/', '/en/cali/'],
+];
+const matchedHreflang = HREFLANG_PAIRS.find(([es, en]) => es === canonicalPath || en === canonicalPath);
 
 const DEFAULT_PHOTO_BY_PATH: Record<string, string> = {
   '/': 'visita-medica',
@@ -119,7 +133,7 @@ const identity = {
 ---
 
 <!doctype html>
-<html lang="es-CO">
+<html lang={resolvedLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -127,6 +141,13 @@ const identity = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {matchedHreflang && (
+      <>
+        <link rel="alternate" hreflang="es-CO" href={absoluteUrl(matchedHreflang[0])} />
+        <link rel="alternate" hreflang="en" href={absoluteUrl(matchedHreflang[1])} />
+        <link rel="alternate" hreflang="x-default" href={absoluteUrl(matchedHreflang[0])} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
