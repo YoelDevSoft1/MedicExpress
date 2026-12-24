@@ -153,7 +153,7 @@ const identity = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content="es_CO" />
+    <meta property="og:locale" content={resolvedLang === 'en' ? 'en_US' : 'es_CO'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -188,7 +188,7 @@ const identity = {
     }
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{resolvedLang === 'en' ? 'Skip to content' : 'Saltar al contenido'}</a>
     <div class="page-shell">
       <SiteHeader />
       <main id="contenido" tabindex="-1">

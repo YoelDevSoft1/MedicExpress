@@ -1,6 +1,49 @@
 ﻿---
 import WhatsAppButton from './WhatsAppButton.astro';
 import { categories, categoryPaths, getServicesByCategory, getSmdReferralUrl, siteConfig } from '../data/services';
+
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const englishFooterColumns = [
+  {
+    title: 'Bogotá Services',
+    href: '/en/',
+    links: [
+      { label: 'Mobile IV Drip ($165k–$270k)', href: '/en/iv-drip-bogota/' },
+      { label: 'Ear Wax Removal ($140k)', href: '/en/ear-wax-removal-bogota/' },
+      { label: 'Home Nurse & Post-Op Care', href: '/en/home-nurse-post-op-bogota/' },
+      { label: 'All English Services', href: '/en/' },
+    ],
+  },
+  {
+    title: 'Pilot Cities',
+    href: '/en/',
+    links: [
+      { label: 'Medellín (Pilot)', href: '/en/medellin/' },
+      { label: 'Cartagena (Pilot)', href: '/en/cartagena/' },
+      { label: 'Cali (Pilot)', href: '/en/cali/' },
+    ],
+  },
+  {
+    title: 'Spanish Site',
+    href: '/',
+    links: [
+      { label: 'Inicio (Español)', href: '/' },
+      { label: 'Servicios médicos', href: '/servicios-medicos/' },
+      { label: 'Servicios de enfermería', href: '/servicios-de-enfermeria/' },
+      { label: 'Cobertura Colombia', href: '/colombia/' },
+    ],
+  },
+  {
+    title: 'Trust & Legal',
+    href: '/privacidad/',
+    links: [
+      { label: 'Active ReTHUS Nurses', href: '/en/' },
+      { label: '24/7 English Concierge', href: '/en/' },
+      { label: '$0 Upfront · Bold Cards', href: '/en/' },
+      { label: 'Privacy Policy (Law 1581)', href: '/privacidad/' },
+    ],
+  },
+];
 ---
 
 <footer class="border-t border-slate-200 bg-slate-950 text-white">
@@ -9,7 +52,7 @@ import { categories, categoryPaths, getServicesByCategory, getSmdReferralUrl, si
       <div class="flex items-center gap-3">
         <img
           src={siteConfig.logoPath}
-          alt="Logo MedicExpress"
+          alt={isEnglish ? 'MedicExpress logo' : 'Logo MedicExpress'}
           width="52"
           height="52"
           class="h-13 w-13 shrink-0 object-contain"
@@ -17,58 +60,90 @@ import { categories, categoryPaths, getServicesByCategory, getSmdReferralUrl, si
         />
         <div>
           <strong class="block text-lg font-black">MedicExpress</strong>
-          <span class="text-sm text-slate-400">La atención será coordinada por SMD Vital Bogotá.</span>
+          <span class="text-sm text-slate-400">
+            {isEnglish
+              ? 'Home nursing coordinated by SMD Vital Bogotá.'
+              : 'La atención será coordinada por SMD Vital Bogotá.'}
+          </span>
         </div>
       </div>
       <p class="mt-5 max-w-md text-sm leading-7 text-slate-300">
-        Orientamos solicitudes de servicios médicos y de un equipo de enfermería certificado y calificado con
-        profesionales registrados en ReTHUS vigente, respeto por la privacidad del paciente y coordinación directa con SMD Vital Bogotá.
+        {isEnglish
+          ? 'We coordinate medical and certified home nursing visits with ReTHUS-registered Colombian nurses (Spanish-speaking on-site) and a 24/7 English WhatsApp concierge, full patient privacy and direct coordination with SMD Vital Bogotá.'
+          : 'Orientamos solicitudes de servicios médicos y de un equipo de enfermería certificado y calificado con profesionales registrados en ReTHUS vigente, respeto por la privacidad del paciente y coordinación directa con SMD Vital Bogotá.'}
       </p>
       <div class="mt-6">
-        <WhatsAppButton label="Hablar con un asesor" cta="footer" variant="primary" />
+        {isEnglish ? (
+          <WhatsAppButton label="Chat with Concierge" cta="footer" lang="en" variant="primary" />
+        ) : (
+          <WhatsAppButton label="Hablar con un asesor" cta="footer" variant="primary" />
+        )}
       </div>
     </div>
 
     <div class="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
-      {
-        categories.map((category) => (
-          <div>
-            <h2 class="text-sm font-black text-white">
-              <a class="transition hover:text-indigo-200" href={categoryPaths[category]}>{category}</a>
-            </h2>
-            <ul class="mt-4 space-y-3 text-sm text-slate-400">
-              {getServicesByCategory(category).slice(0, 7).map((service) => (
-                <li>
-                  <a class="transition hover:text-white" href={`/${service.slug}/`}>
-                    {service.slug === 'servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario' ? 'Enfermería domiciliaria y hospitalaria' : service.shortTitle}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      {isEnglish
+        ? englishFooterColumns.map((col) => (
+            <div>
+              <h2 class="text-sm font-black text-white">
+                <a class="transition hover:text-indigo-200" href={col.href}>{col.title}</a>
+              </h2>
+              <ul class="mt-4 space-y-3 text-sm text-slate-400">
+                {col.links.map((link) => (
+                  <li>
+                    <a class="transition hover:text-white" href={link.href}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        : categories.map((category) => (
+            <div>
+              <h2 class="text-sm font-black text-white">
+                <a class="transition hover:text-indigo-200" href={categoryPaths[category]}>{category}</a>
+              </h2>
+              <ul class="mt-4 space-y-3 text-sm text-slate-400">
+                {getServicesByCategory(category).slice(0, 7).map((service) => (
+                  <li>
+                    <a class="transition hover:text-white" href={`/${service.slug}/`}>
+                      {service.slug === 'servicios-de-enfermeria/enfermeria-a-nivel-domiciliario-y-hospitalario' ? 'Enfermería domiciliaria y hospitalaria' : service.shortTitle}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
     </div>
   </div>
 
   <div class="border-t border-white/10">
     <div class="container flex flex-col gap-3 py-5 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
-      <p>© {new Date().getFullYear()} MedicExpress · Operación tecnológica Viotech Solutions S.A.S. en coordinación con SMD Vital Bogotá.</p>
+      <p>
+        {isEnglish
+          ? `© ${new Date().getFullYear()} MedicExpress · Operated by Viotech Solutions S.A.S. in coordination with SMD Vital Bogotá.`
+          : `© ${new Date().getFullYear()} MedicExpress · Operación tecnológica Viotech Solutions S.A.S. en coordinación con SMD Vital Bogotá.`}
+      </p>
       <div class="flex flex-wrap items-center gap-4">
         <a href="/privacidad/" class="underline hover:text-slate-200">
-          Política de Privacidad (Ley 1581/2012)
+          {isEnglish ? 'Privacy Policy (Law 1581/2012)' : 'Política de Privacidad (Ley 1581/2012)'}
         </a>
         <a
-          href={getSmdReferralUrl('/', 'footer_smd_vital')}
+          href={getSmdReferralUrl(isEnglish ? '/en/' : '/', 'footer_smd_vital')}
           target="_blank"
           rel="noopener noreferrer"
           class="hover:text-slate-200"
         >
-          Sitio principal: SMD Vital Bogotá
+          {isEnglish ? 'Main site: SMD Vital Bogotá' : 'Sitio principal: SMD Vital Bogotá'}
         </a>
       </div>
     </div>
   </div>
-  <p class="container pb-5 text-xs leading-5 text-slate-300">Imágenes ilustrativas creadas con IA; no representan al equipo ni a pacientes reales.</p>
+  <p class="container pb-5 text-xs leading-5 text-slate-300">
+    {isEnglish
+      ? 'Illustrative images created with AI; they do not depict real staff or patients.'
+      : 'Imágenes ilustrativas creadas con IA; no representan al equipo ni a pacientes reales.'}
+  </p>
 </footer>
 

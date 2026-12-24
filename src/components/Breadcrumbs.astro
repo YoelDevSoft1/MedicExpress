@@ -3,6 +3,7 @@ import { absoluteUrl } from '../data/services';
 
 type Props = { items: Array<{ name: string; path: string }> };
 const { items } = Astro.props;
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -12,7 +13,7 @@ const schema = {
 };
 ---
 
-<nav aria-label="Ruta de navegación">
+<nav aria-label={isEnglish ? 'Breadcrumb' : 'Ruta de navegación'}>
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-6 text-slate-600">
     {items.map((item, index) => (
       <li class="inline-flex min-w-0 items-baseline gap-2">

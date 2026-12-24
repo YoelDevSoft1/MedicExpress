@@ -1,14 +1,16 @@
 ---
 import Icon from './Icon.astro';
 import { getWhatsappUrl } from '../data/services';
+
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
 ---
 
 <a
-  href={getWhatsappUrl(undefined, Astro.url.pathname, { cta: 'floating' })}
+  href={getWhatsappUrl(undefined, Astro.url.pathname, { cta: 'floating', lang: isEnglish ? 'en' : 'es' })}
   class="whatsapp-orbit focus-ring"
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="Consultar por WhatsApp con SMD Vital Bogotá"
+  aria-label={isEnglish ? 'Book on WhatsApp with SMD Vital Bogotá' : 'Consultar por WhatsApp con SMD Vital Bogotá'}
 >
   <span class="whatsapp-orbit__halo" aria-hidden="true"></span>
   <span class="whatsapp-orbit__shine" aria-hidden="true"></span>
@@ -16,8 +18,8 @@ import { getWhatsappUrl } from '../data/services';
     <Icon name="brand-whatsapp" size={20} stroke-width={1.75} aria-hidden="true" />
   </span>
   <span class="whatsapp-orbit__copy">
-    <strong>Agendar por WhatsApp</strong>
-    <small>Texto o nota de voz · Sin pagos anticipados</small>
+    <strong>{isEnglish ? 'Book on WhatsApp' : 'Agendar por WhatsApp'}</strong>
+    <small>{isEnglish ? 'English text or voice note · $0 upfront' : 'Texto o nota de voz · Sin pagos anticipados'}</small>
   </span>
 </a>
 

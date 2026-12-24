@@ -10,7 +10,8 @@ type Props = {
   emitSchema?: boolean;
 };
 
-const { faqs, title = 'Preguntas frecuentes', emitSchema = true } = Astro.props;
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const { faqs, title = isEnglish ? 'Frequently Asked Questions' : 'Preguntas frecuentes', emitSchema = true } = Astro.props;
 const faqSchema =
   emitSchema && faqs.length > 0
     ? {
@@ -31,10 +32,12 @@ const faqSchema =
 <section class="section bg-slate-50">
   <div class="container grid gap-10 lg:grid-cols-[0.7fr_1fr]">
     <div>
-      <p class="kicker">Información clara</p>
+      <p class="kicker">{isEnglish ? 'Clear Answers' : 'Información clara'}</p>
       <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">{title}</h2>
       <p class="mt-4 max-w-md text-base leading-7 text-slate-600">
-        La prioridad es orientar bien al paciente, reducir fricción y escalar responsablemente si el caso supera el alcance domiciliario.
+        {isEnglish
+          ? 'Clear guidance before booking — transparent COP/USD prices and responsible escalation if hospital ER care is needed.'
+          : 'La prioridad es orientar bien al paciente, reducir fricción y escalar responsablemente si el caso supera el alcance domiciliario.'}
       </p>
     </div>
     <div class="space-y-3">
