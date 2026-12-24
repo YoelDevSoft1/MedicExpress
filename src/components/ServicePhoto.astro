@@ -16,7 +16,20 @@ const descriptions: Record<Props['name'], string> = {
   'valoracion-oidos': 'Un médico conversa con un adulto mayor antes de examinar sus oídos',
   'coordinacion-familiar': 'Una auxiliar conversa con una mujer mayor y su hijo en casa',
 };
-const alt = descriptions[name];
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const descriptionsEn: Record<Props['name'], string> = {
+  'visita-medica': 'Illustrative scene of a physician speaking with an older adult at home',
+  'auxiliar-cuidado': 'Illustrative scene of a certified home nurse speaking with an older adult at home',
+  'acompanamiento-citas': 'A home nurse accompanies an older adult and family member leaving home',
+  'signos-vitales': 'A nurse checks the blood pressure of an older adult at home',
+  'teleconsulta-hogar': 'A woman speaks on a video medical consultation from her laptop at home',
+  'cuidado-nocturno': 'A home nurse accompanies an older adult in a living room at dusk',
+  'preparacion-curaciones': 'Sealed sterile wound-care supplies arranged on a tray at home',
+  'material-visita-medica': 'Medical bag with stethoscope and sealed supplies in a living room',
+  'valoracion-oidos': 'A physician speaks with an older adult before checking their ears',
+  'coordinacion-familiar': 'A nurse speaks with an older adult and her son at home',
+};
+const alt = isEnglish ? descriptionsEn[name] : descriptions[name];
 ---
 
 <figure>

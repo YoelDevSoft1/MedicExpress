@@ -8,10 +8,10 @@ const isEnglish = Astro.url.pathname.startsWith('/en');
 
 <header class="sticky top-0 z-40 border-b border-indigo-950/10 bg-white/86 backdrop-blur-xl">
   <div class="container flex min-h-20 items-center justify-between gap-2 sm:gap-6">
-    <a href="/" class="focus-ring flex min-w-0 items-center gap-2 rounded-full sm:gap-3" aria-label="Ir al inicio de MedicExpress">
+    <a href={isEnglish ? '/en/' : '/'} class="focus-ring flex min-w-0 items-center gap-2 rounded-full sm:gap-3" aria-label={isEnglish ? 'Go to MedicExpress English home' : 'Ir al inicio de MedicExpress'}>
       <img
         src={siteConfig.logoPath}
-        alt="Logo MedicExpress"
+        alt={isEnglish ? 'MedicExpress logo' : 'Logo MedicExpress'}
         width="52"
         height="52"
         class="h-10 w-10 shrink-0 object-contain sm:h-[52px] sm:w-[52px]"
@@ -61,7 +61,7 @@ const isEnglish = Astro.url.pathname.startsWith('/en');
       <a
         class="focus-ring inline-flex min-h-10 items-center rounded-full border border-indigo-200 bg-indigo-50/70 px-3 text-xs font-extrabold text-indigo-900 transition hover:bg-indigo-100"
         href={isEnglish ? '/' : '/en/'}
-        aria-label={isEnglish ? 'Cambiar a Español' : 'Switch to English'}
+        aria-label={isEnglish ? 'Switch to Spanish' : 'Switch to English'}
       >
         {isEnglish ? 'ES' : 'EN'}
       </a>
@@ -72,7 +72,7 @@ const isEnglish = Astro.url.pathname.startsWith('/en');
         <Icon name="phone" size={16} stroke-width={1.75} aria-hidden="true" />
         <span>{siteConfig.phone}</span>
       </a>
-      <WhatsAppButton label="WhatsApp" cta="header" class="min-w-28" />
+      <WhatsAppButton label="WhatsApp" cta="header" lang={isEnglish ? 'en' : 'es'} class="min-w-28" />
     </div>
   </div>
 </header>

@@ -213,5 +213,15 @@ button:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+
+  .mx-marquee-viewport {
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+  }
+
+  .mx-marquee-track {
+    animation-duration: 78s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
